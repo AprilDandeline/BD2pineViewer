@@ -1,0 +1,30 @@
+# ===== 依赖与构建产物 =====
+node_modules/
+dist/
+dist-portable/
+out/
+
+# ===== 二进制/运行时（体积大，走 GitHub Releases，不入库）=====
+ffmpeg/ffmpeg.exe
+*.exe
+*.dll
+*.pak
+*.bin
+*.dat
+*.ico
+
+# ===== 导出/临时缓存 =====
+cache/
+resources/app/cache/
+*.log
+tmp/
+
+# ===== 本机诊断/临时脚本（硬编码本机绝对路径）=====
+src/js/_diag_*.js
+
+# ===== 编辑器与系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
