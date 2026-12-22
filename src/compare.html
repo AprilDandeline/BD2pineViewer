@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'">
+<script src="js/language.js"></script>
+<title data-en="BD2pineViewer · Compare">BD2pineViewer · 分屏对比</title>
+<link rel="stylesheet" href="css/compare.css">
+<script defer src="assets/js/spine-webgl-4.2.43.js"></script>
+<script defer src="js/compare.js"></script>
+</head>
+<body>
+<header>
+  <strong data-en="Compare">分屏对比</strong><span id="count"></span>
+  <div class="links">
+    <label><input id="syncTime" type="checkbox" checked><span data-en="Sync playback">同步播放</span></label>
+    <label><input id="syncAnim" type="checkbox" checked><span data-en="Sync animation">同步动画</span></label>
+    <label><input id="syncView" type="checkbox" checked><span data-en="Sync view">同步视角</span></label>
+  </div>
+  <label class="bg"><span data-en="Background">背景</span> <input type="color" id="bg" value="#616066"></label>
+  <button id="reset" data-en="Recenter">画面归位</button>
+  <select id="language" title="语言 / Language" aria-label="语言 / Language"><option value="zh">中文</option><option value="en">English</option></select>
+</header>
+<main id="grid"></main>
+<footer>
+  <div class="controls">
+    <span id="target"></span>
+    <button id="restart" title="回到开头" data-hint="Restart" data-en="Restart">回到开头</button>
+    <button id="back" title="后退 1/30 秒（←）" data-hint="Back 1/30 s (Left)" data-en="−1 frame">−1 帧</button>
+    <button id="play" class="primary" title="空格" data-hint="Space">暂停</button>
+    <button id="next" title="前进 1/30 秒（→）" data-hint="Forward 1/30 s (Right)" data-en="+1 frame">+1 帧</button>
+    <input aria-label="播放进度" data-aria="Playback position" id="seek" type="range" min="0" max="10000" value="0">
+    <output id="time"></output>
+    <select id="speed" aria-label="播放速度" data-aria="Playback speed">
+      <option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option>
+      <option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+    </select>
+  </div>
+  <div class="tips"><span id="notice"></span><span data-en="Click to select · Drag to pan · Scroll to zoom · Double-click to reset · Drop to replace">单击选栏 · 拖动平移 · 滚轮缩放 · 双击归位 · 拖入骨架替换</span></div>
+</footer>
+<template id="panel">
+  <article>
+    <div class="bar"><b></b><div class="name"></div><button class="replace" data-en="Replace">替换</button></div>
+    <div class="stage"><canvas></canvas><div class="message"></div><span class="scale"></span></div>
+    <div class="opts"><select class="animation" aria-label="动画" data-aria="Animation"></select><select class="skin" aria-label="皮肤" data-aria="Skin"></select><span class="duration"></span></div>
+  </article>
+</template>
+</body></html>

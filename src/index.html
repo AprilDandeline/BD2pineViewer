@@ -2,7 +2,8 @@
 <html lang="zh">
 <head>
     <meta charset="UTF-8">
-    <title>Brown Dust II Spine Viewer</title>
+    <script src="js/language.js"></script>
+    <title data-en="BD2 · Animation viewer">BD2  ·  动画预览</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="assets/js/spine-webgl-4.2.43.js"></script>
     <link rel="stylesheet" href="./css/main.css">
@@ -11,49 +12,51 @@
 <header id="header">
     <span class="title icon">
         <img src="./assets/image/otogi.ico" alt="">
-        Brown Dust II Spine Viewer
+        <span data-en="BD2 · Animation viewer">BD2 · 动画预览</span>
     </span>
-    <button class="control-button minimize" onclick="preload.minimize()">一</button>
-    <button class="control-button maximize" onclick="preload.toggleMaximize()" id="maximize-icon">▢</button>
-    <button class="control-button close" onclick="preload.close()">✖</button>
+    <select id="language" title="语言 / Language" aria-label="语言 / Language"><option value="zh">中文</option><option value="en">English</option></select>
+    <button class="control-button minimize" title="最小化" data-hint="Minimize" onclick="preload.minimize()">–</button>
+    <button class="control-button maximize" title="最大化或还原" data-hint="Maximize or restore" onclick="preload.toggleMaximize()" id="maximize-icon">□</button>
+    <button class="control-button close" title="关闭" data-hint="Close" onclick="preload.close()">×</button>
 </header>
 <main id="main">
-    <div id="mask">Drag the skeleton file here</div>
+    <div id="mask" data-en="Drop a SKEL or JSON file here">拖入 SKEL 或 JSON 文件</div>
     <div id="side">
         <div class="row">
-            <input type="file" id="fileInput" multiple accept=".json,.skel" placeholder="da">
+            <input type="file" id="fileInput" multiple accept=".json,.skel,.atlas,.txt" hidden>
+            <button class="openFile" data-en="Open file" onclick="document.getElementById('fileInput').click()">打开文件</button>
             <span style="display:flex;gap: 7px">
-                <span>Overlay</span>
+                <span data-en="Overlay">追加</span>
                 <span class="i-checkbox-wrap" style="margin-bottom: 2px">
                     <input type="checkbox" id="superposition" class="i-checkbox">
                     <label for="superposition" class="i-label"></label>
                 </span>
             </span>
-            <button onclick="reload()">Reset</button>
+            <button onclick="reload()" data-en="Reset">重置</button>
         </div>
         <div class="row">
-            <label for="zoom" class="option-label">Zoom</label>
+            <label for="zoom" class="option-label" data-en="Zoom">缩放</label>
             <input type="range" id="zoom" value="100" min="10" max="500" step="1">
             <span id="zoom-show" class="option-value">100%</span>
-            <button onclick="resetZoom()">Reset</button>
+            <button onclick="resetZoom()" data-en="Reset">重置</button>
         </div>
         <div class="row">
-            <label for="speed" class="option-label">Speed</label>
+            <label for="speed" class="option-label" data-en="Speed">速度</label>
             <input type="range" id="speed" value="1" min="0" max="5" step="0.01">
             <span id="speed-show" class="option-value">1.00x</span>
-            <button onclick="resetSpeed()">Reset</button>
+            <button onclick="resetSpeed()" data-en="Reset">重置</button>
         </div>
         <div class="row">
-            <label for="default-mix" class="option-label">Mix</label>
+            <label for="default-mix" class="option-label" data-en="Mix">过渡</label>
             <input type="range" id="default-mix" value="0" min="0" max="2" step="0.1">
             <span id="default-mix-show" class="option-value">0.0s</span>
-            <button onclick="resetMix()">Reset</button>
+            <button onclick="resetMix()" data-en="Reset">重置</button>
         </div>
         <div class="row">
-            <span>TransparencyMode</span>
+            <span data-en="Alpha mode">透明模式</span>
             <span class="option-bar">
                 <label class="alpha-mode-radio" for="NPM" id="NPM-label">NPM</label>
-                <label class="alpha-mode-radio checked" for="UNPACK" id="UNPACK-label">STRAIGHT</label>
+                <label class="alpha-mode-radio checked" for="UNPACK" id="UNPACK-label" data-en="Straight">直通</label>
                 <label class="alpha-mode-radio" for="PMA" id="PMA-label">PMA</label>
                 <input type="radio" name="alpha-mode" id="NPM" value="0" style="display: none">
                 <input type="radio" name="alpha-mode" id="UNPACK" value="1" style="display: none" checked>
@@ -61,9 +64,9 @@
             </span>
         </div>
         <div class="row">
-            <label for="colorInput">BackgroundColor</label>
+            <label for="colorInput" data-en="Background">背景颜色</label>
             <span class="bg-wrap">
-                <span>Transparent</span>
+                <span data-en="Transparent">透明</span>
                 <span class="i-checkbox-wrap">
                     <input type="checkbox" id="bg-transparent" class="i-checkbox" checked>
                     <label for="bg-transparent" class="i-label"></label>
@@ -72,18 +75,18 @@
             </span>
         </div>
         <div class="row">
-            <button onclick="resetPosition()" style="width: 70px">ResetPosition</button>
-            <button onclick="pauseAnimation()" style="width: 70px">PauseAnimation</button>
-            <button onclick="refreshCurrentFile()" style="width: 70px" title="重新加载当前文件，回到单一动画查看">Refresh</button>
+            <button onclick="resetPosition()" style="width: 70px" data-en="Recenter">画面归位</button>
+            <button onclick="pauseAnimation()" style="width: 70px" data-en="Play / Pause">暂停 / 播放</button>
+            <button onclick="refreshCurrentFile()" style="width: 70px" title="重新加载当前文件，回到单一动画查看" data-hint="Reload this file and return to single-animation playback" data-en="Refresh">刷新</button>
         </div>
 
         <div class="col">
-            <span class="animation-label">Skin</span>
+            <span class="animation-label" data-en="Skins">皮肤</span>
             <ol class="list" id="skins"></ol>
         </div>
         <div class="col">
             <div class="row-label">
-                Animation
+                <span data-en="Animation">动画</span>
                 <ol class="track-wrap">
                     <li>
                         <input type="radio" name="track" id="animation-track0" value="0" class="track-radio" checked>
@@ -114,20 +117,20 @@
                         <label for="animation-track6" class="animation-track">6</label>
                     </li>
                 </ol>
-                <button onclick="openExportWindow()">Export</button>
+                <button onclick="openExportWindow()" data-en="Export">导出</button>
             </div>
             <!-- 逐轨叠加控制：alpha + 混合模式 -->
             <div class="track-ctrl" id="track-ctrl">
-                <span class="track-ctrl-label">Track <b id="tc-cur">0</b></span>
+                <span class="track-ctrl-label"><span data-en="Track">轨道</span> <b id="tc-cur">0</b></span>
                 <span class="track-ctrl-alpha">
                     <span class="wb-alpha-tag">α</span>
                     <input type="range" id="track-alpha" min="0" max="100" step="1" value="100">
                     <span id="track-alpha-val" class="track-alpha-val">1.00</span>
                 </span>
-                <select id="track-blend" class="track-blend" title="add=叠加(技能用) / replace=覆盖 / setup=重置">
-                    <option value="add">叠加 add</option>
-                    <option value="replace">覆盖 replace</option>
-                    <option value="setup">重置 setup</option>
+                <select id="track-blend" class="track-blend" title="混合模式" data-hint="Blend mode">
+                    <option value="add" data-en="Add">叠加</option>
+                    <option value="replace" data-en="Replace">覆盖</option>
+                    <option value="setup" data-en="Setup">重置</option>
                 </select>
                 <span id="tc-hint" class="tc-hint"></span>
             </div>
@@ -137,16 +140,16 @@
         </div>
         <div class="col">
             <span class="row-label">
-                Slots
-                <button onclick="resetSlots()">Reset</button>
+                <span data-en="Slots">槽位</span>
+                <button onclick="resetSlots()" data-en="Reset">重置</button>
             </span>
             <ol class="list" id="slots"></ol>
         </div>
     </div>
     <div id="scene">
         <div id="resolution">
-            <div>Width: <span id="resolution-width"></span>px</div>
-            <div>Height: <span id="resolution-height"></span>px</div>
+            <div><span data-en="Width">宽度</span> <span id="resolution-width"></span>px</div>
+            <div><span data-en="Height">高度</span> <span id="resolution-height"></span>px</div>
         </div>
     </div>
 </main>
@@ -157,37 +160,6 @@
 <script src="js/overlay-presets.js"></script>
 <!-- 独立叠加控制台已停用：叠加功能现内置于主预览的 track 系统（见 operator.js / listener.js）
 <script src="js/overlay-workbench.js"></script> -->
-<script>
-    // Add loading indicator
-    document.addEventListener('DOMContentLoaded', () => {
-        const loadingIndicator = document.createElement('div');
-        loadingIndicator.id = 'loading-indicator';
-        loadingIndicator.style.position = 'fixed';
-        loadingIndicator.style.top = '0';
-        loadingIndicator.style.left = '0';
-        loadingIndicator.style.width = '100%';
-        loadingIndicator.style.height = '3px';
-        loadingIndicator.style.backgroundColor = '#4CAF50';
-        loadingIndicator.style.zIndex = '9999';
-        loadingIndicator.style.transition = 'width 0.3s';
-        document.body.appendChild(loadingIndicator);
-
-        // Simulate loading progress
-        let progress = 0;
-        const interval = setInterval(() => {
-            progress += 10;
-            loadingIndicator.style.width = `${progress}%`;
-            if (progress >= 100) {
-                clearInterval(interval);
-                setTimeout(() => {
-                    loadingIndicator.style.opacity = '0';
-                    setTimeout(() => {
-                        loadingIndicator.remove();
-                    }, 300);
-                }, 300);
-            }
-        }, 100);
-    });
-</script>
 </body>
 </html>
+

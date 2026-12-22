@@ -521,8 +521,8 @@ input.list-option {
 .op-status { color: white; font-size: 11px; min-height: 14px; opacity: .85; }
 
 .bg-wrap {
-    gap: 7px;
-    width: 135px;
+    gap: 11px;
+    width: auto;
     display: flex;
     align-items: center;
 }
@@ -559,12 +559,7 @@ input.list-option {
     height: 100%;
 }
 
-.i-checkbox:checked + .i-label:after {
-    content: "✓";
-    border-color: #738b70;
-    background-color: #738b70;
-    color: #fff;
-}
+.i-checkbox:checked + .i-label:after {content:"";background:#64e1ca;border-color:#64e1ca;box-shadow:inset 0 0 0 3px #333333;}
 
 /* ================= OVERLAY GROUPS PLUGIN ================= */
 .overlay-col {
@@ -853,3 +848,34 @@ input.list-option {
 .wb-preset-row { display: flex; gap: 6px; }
 .wb-status { color: #9fd39f; font-size: 11px; min-height: 14px; }
 /* ===== end workbench ===== */
+
+/* Shared with the comparison workspace. */
+body {font:13px "Microsoft YaHei UI",sans-serif;background:#616066}
+header,#side {background:#333333}
+.title.icon {font-size:15px;font-weight:600}
+#side {border-right:1px solid #3d3d3d}
+#side button {background:#454545;color:#e5efff;border:1px solid #555555;box-shadow:none;height:27px}
+#side button:hover {background:#555555}
+#side .list {background:#585858}
+#side .list-option:checked + label,#side .track-radio:checked + label.animation-track {background:#64e1ca;color:#102523}
+#side .row-label,.animation-label {color:#c6d5e8;align-items:center}
+#side .list li > label:hover {outline:1px solid #64e1ca;outline-offset:-1px}
+#side [type=range] {background:#555555;height:6px;min-width:0}
+#side [type=range]::-webkit-slider-thumb {background:#64e1ca;width:14px;height:14px}
+#side .row:has(.option-bar) {display:none}
+#side .col {margin:12px 0}
+#side::-webkit-scrollbar {display:block;width:5px}
+#side::-webkit-scrollbar-thumb {background:#777777;border-radius:5px}
+
+
+
+#language{margin-right:12px;-webkit-app-region:no-drag;cursor:pointer;background:#434343;color:#fff;border:1px solid #606060;border-radius:5px;font-size:13px;padding:3px 7px}
+#side .openFile { width:100px }
+#side .row button {min-width:48px}
+#side button[onclick="pauseAnimation()"] {min-width:94px}
+#side .row-label button {min-width:49px}
+#side .row-label {font-size:12px}
+#side .animation-track {width:20px}
+#fileInput[hidden] {display:none}
+#side .op-item {background:#404040}
+#side .row input[type=range] {flex:1}

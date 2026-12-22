@@ -93,30 +93,34 @@
     }
 
     // ---- UI ----
+    function presetName(name) {
+        const match=/^(?:预设|Preset )(\d+)$/.exec(name)
+        return match ? tr('预设','Preset ')+match[1] : name
+    }
     function buildUI() {
         var panel = $('overlay-presets');
         if (!panel) return;
         panel.innerHTML = '';
 
         var head = h('div', 'op-head');
-        head.appendChild(h('span', 'op-title', '叠加预设'));
+        head.appendChild(h('span', 'op-title', tr('叠加预设','Overlay presets')));
         panel.appendChild(head);
 
         // 保存（按当前文件名隔离；组内自动编号：预设1、预设2……）
         var saveRow = h('div', 'op-row');
-        var saveB = h('button', 'op-btn op-save', '保存当前方案');
+        var saveB = h('button', 'op-btn op-save', tr('保存当前方案','Save preset'));
         saveB.addEventListener('click', function () {
             var store = loadStore();
             var s = curStem();
-            if (!s) { setStatus('未加载骨架，无法保存'); return; }
+            if (!s) { setStatus(tr('未加载骨架，无法保存','Load a skeleton before saving.')); return; }
             if (!store[s] || typeof store[s] !== 'object') store[s] = {};
             var i = 1;
-            while (store[s]['预设' + i]) i++;
+            while (store[s]['预设' + i] || store[s]['Preset '+i]) i++;
             var nm = '预设' + i;
             store[s][nm] = captureCurrent();
             saveStore(store);
             refreshList();
-            setStatus('已保存：' + s + ' → ' + nm);
+            setStatus(tr('已保存：','Saved: ') + s + ' → ' + presetName(nm));
         });
         saveRow.appendChild(saveB);
         panel.appendChild(saveRow);
@@ -127,7 +131,7 @@
 
         // 导出/导入
         var ioRow = h('div', 'op-row');
-        var expB = h('button', 'op-btn', '导出');
+        var expB = h('button', 'op-btn', tr('导出','Export'));
         expB.addEventListener('click', function () {
             var blob = new Blob([JSON.stringify(loadStore(), null, 2)], { type: 'application/json' });
             var a = document.createElement('a');
@@ -136,7 +140,7 @@
             a.click();
             setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
         });
-        var impLbl = h('label', 'op-btn op-imp', '导入');
+        var impLbl = h('label', 'op-btn op-imp', tr('导入','Import'));
         var impIn = h('input'); impIn.type = 'file'; impIn.accept = '.json'; impIn.style.display = 'none';
         impIn.addEventListener('change', function () {
             if (!impIn.files || !impIn.files[0]) return;
@@ -152,8 +156,8 @@
                     }
                     saveStore(store);
                     refreshList();
-                    setStatus('导入成功');
-                } catch (e) { alert('导入失败：不是有效 JSON'); }
+                    setStatus(tr('导入成功','Import complete'));
+                } catch (e) { alert(tr('导入失败：不是有效 JSON','Import failed. Invalid JSON.')); }
             };
             r.readAsText(impIn.files[0]);
             impIn.value = '';
@@ -181,24 +185,24 @@
         if (!names.length) {
             var s = curStem();
             list.appendChild(h('div', 'op-empty', s
-                ? '「' + s + '」暂无预设。调好叠加后点「保存当前方案」。'
-                : '未加载骨架。'));
+                ? tr('「' + s + '」暂无预设。调好叠加后点「保存当前方案」。','No presets for '+s+'. Set up the tracks and click Save preset.')
+                : tr('未加载骨架。','No skeleton loaded.')));
             return;
         }
         names.forEach(function (nm) {
             var row = h('div', 'op-item');
-            var nameSpan = h('span', 'op-item-name', nm);
+            var nameSpan = h('span', 'op-item-name', presetName(nm));
             // 层数提示
             var cnt = (bucket[nm] && bucket[nm].layers ? bucket[nm].layers.length : 0);
-            nameSpan.appendChild(h('span', 'op-item-cnt', ' (' + cnt + '层)'));
-            var loadB = h('button', 'op-mini op-load', '加载');
-            loadB.addEventListener('click', function () { applyPreset(bucket[nm]); setStatus('已加载：' + nm); });
-            var delB = h('button', 'op-mini op-del', '✕');
-            delB.addEventListener('click', function () {
-                if (!confirm('删除预设「' + nm + '」？')) return;
+            nameSpan.appendChild(h('span', 'op-item-cnt', ' (' + cnt + tr(' 层)',cnt===1?' layer)':' layers)')));
+            var loadB = h('button', 'op-mini op-load', tr('加载','Load'));
+            loadB.addEventListener('click', function () { applyPreset(bucket[nm]); setStatus(tr('已加载：','Loaded: ') + presetName(nm)); });
+            var delB = h('button', 'op-mini op-del', '×');
+            delB.title=tr('删除预设','Delete preset');delB.addEventListener('click', function () {
+                if (!confirm(tr('删除预设「'+presetName(nm)+'」？','Delete '+presetName(nm)+'?'))) return;
                 var st = loadStore();
                 if (st[curStem()]) { delete st[curStem()][nm]; saveStore(st); }
-                refreshList(); setStatus('已删除：' + nm);
+                refreshList(); setStatus(tr('已删除：','Deleted: ') + presetName(nm));
             });
             row.appendChild(nameSpan);
             row.appendChild(loadB);
@@ -232,6 +236,10 @@
         }, 500);
     }
 
+    document.addEventListener('ui-language',function(){
+        var panel=$('overlay-presets')
+        if(panel && panel.firstChild){panel.replaceChildren();buildUI()}
+    })
     function init() {
         buildUI();
         hookAutoSave();

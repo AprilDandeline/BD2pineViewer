@@ -39,6 +39,7 @@ let panX = 0, panY = 0, zoomF = 1;
 let base = {x: 0, y: 0, w: 100, h: 100};
 let last = 0;
 // 当前加载的骨架文件名(不含扩展名), 用于按 mod 类型决定初始显示大小。
+let currentSkin = null;
 let currentStem = '';
 // 约会/开场动画(插图)类 mod: 文件名 illust_dating* 或 specialillust* → 实际显示为原生 50%。
 const isIllust = (stem) => /^(illust_dating|specialillust)/i.test(stem);
@@ -111,7 +112,13 @@ const baseOf = (n) => n.replace(/\.(atlas\.txt|atlas|skel\.bytes|skel|bytes|json
 
 const fetchOK = async (u) => { try { const r = await fetch(u); return r.ok; } catch { return false; } };
 
+let loading = false;
+let pendingFiles = null;
 const loadFiles = async (fileUrls) => {
+    if (loading) { pendingFiles=fileUrls; return }
+    loading=true
+    const count=glTextures.length
+    const previous=currentStem
     try {
         if (!fileUrls.length) return;
         const dirUrl = dirOf(fileUrls[0]);
@@ -129,10 +136,10 @@ const loadFiles = async (fileUrls) => {
                 }
             }
         }
-        if (!atlasUrl) { alert('No .atlas file found next to the skeleton'); return; }
+        if (!atlasUrl) { alert(tr('未在骨架旁找到同名 .atlas 或 .atlas.txt 图集。','No matching .atlas or .atlas.txt file found')); return; }
         const atlasText = await fetchText(atlasUrl);
         const srcs = [...skels, ...jsons];
-        if (!srcs.length) { alert('No .skel or .json file found'); return; }
+        if (!srcs.length) { alert(tr('未找到 .skel 或 .json 骨架文件。','No .skel or .json file found.')); return; }
         // 记录当前骨架名(用于按 mod 类型决定初始缩放: 约会/开场动画 50%, 其余 1:1)
         currentStem = baseOf(srcs[0]);
 
@@ -151,10 +158,24 @@ const loadFiles = async (fileUrls) => {
             const built = await buildSpine(atlasText, raw, isBinary, pageUrl);
             entries.push(built);
         }
+        if(!superposition) {
+            for(const t of glTextures.splice(0,count)) t.dispose()
+            slots.length=0
+            track={current:0}
+            for(let i=0;i<=6;i++) { trackAlpha[i]=1; trackBlend[i]=undefined }
+            getById('animation-track0').checked=true
+            syncTrackCtrl()
+        }
         onLoaded(entries);
+        window.fileUrls=fileUrls
     } catch (e) {
+        currentStem=previous
+        for(const t of glTextures.splice(count))t.dispose()
         console.error('Load failed:', e);
-        alert('Invalid or unsupported file: ' + e.message);
+        alert(tr('载入失败。','Load failed. ') + uiError(e));
+    } finally {
+        loading=false
+        if(pendingFiles){const next=pendingFiles;pendingFiles=null;loadFiles(next)}
     }
 };
 
@@ -198,7 +219,7 @@ function onLoaded(builtList) {
         input.addEventListener('change', toggleSkin)
         input.classList.add('list-option')
         if (skinList.innerHTML === '') input.checked = true
-        label.innerHTML += s
+        label.textContent = s
         li.append(input)
         li.append(label)
         skinList.append(li)
@@ -219,7 +240,7 @@ function onLoaded(builtList) {
         input.addEventListener('click', toggleAnimation)
         input.classList.add('list-option')
         span.innerText = a.duration + 's'
-        label.innerHTML += a.name
+        label.textContent = a.name
         label.append(span)
         li.append(input)
         li.append(label)
@@ -279,6 +300,11 @@ function onLoaded(builtList) {
     setSkin(curSkin);
     const idle = pickIdle(data);
     if (idle) {
+        if (!superposition) {
+            track[0]=idle
+            for (const input of animationList.querySelectorAll('input')) input.checked=input.value===idle
+            for (const input of skinList.querySelectorAll('input')) input.checked=input.value===curSkin
+        }
         for (const e of newEntries) {
             e.state.timeScale = +speedInput.value;
             try { e.state.setAnimation(0, idle, true); } catch (err) { console.warn('setAnimation failed:', err); }
@@ -391,9 +417,10 @@ cv.addEventListener('pointerout', () => { isDragging = false; cv.style.cursor = 
 cv.addEventListener('wheel', (event) => {
     event.preventDefault();
     const factor = event.deltaY > 0 ? 0.95 : 1.05;
-    const nz = Math.min(Math.max(zoomF * factor, 0.1), 5);
+    const initial = INITIAL_SCALE(currentStem);
+    const nz = Math.min(Math.max(zoomF * factor, 0.1*initial), 5*initial);
     zoomF = nz;
-    zoomInput.value = +(nz * 100).toFixed(0);
+    zoomInput.value = +(nz / initial * 100).toFixed(0);
     getById('zoom-show').innerText = zoomInput.value + '%';
 }, {passive: false});
 
@@ -418,6 +445,8 @@ function toggleAnimation(ev) {
 }
 
 function openExportWindow() {
+    if(loading || exporting || !renderList.length)return
+    if(+speedInput.value<=0){alert(tr('请先恢复播放或把速度调到大于 0。','Resume playback or set a speed above zero before exporting.'));return}
     isExporting = true
     preload.openExportWindow(availableAnimations)
 }
@@ -426,46 +455,43 @@ async function exportAnimation(options) {
     const {format, framerate, animation, output, duration} = options
     const speed = +speedInput.value
     const delta = 1 / framerate
-    const frameNumber = Math.floor(duration / speed / delta)
-
-    let frameIndex = 0
-    preload.sendExportProgress({step: 0, frameNumber})
-
-    exporting = true
-    for (const e of renderList) e.autoUpdate = false
-    preload.prepareExport(animation).then(async () => {
-        for (let i = 1; i < 7; i++) {
-            if (track[i]) playAnimation(i, track[i], true)
+    const frameNumber = Math.max(1, Math.floor(duration / speed / delta))
+    const baseEntry=renderList[0]?.state.getCurrent(0)
+    const original=baseEntry && {name:baseEntry.animation.name,time:baseEntry.trackTime,loop:baseEntry.loop}
+    try {
+        if(!Number.isFinite(frameNumber) || speed<=0) throw Error(tr('请设置有效的播放速度','Choose a valid playback speed.'))
+        exporting=true
+        await preload.prepareExport(animation)
+        preload.sendExportProgress({step:0,frameNumber})
+        playAnimation(0,animation,false)
+        for(let i=1;i<=6;i++) if(track[i]) playAnimation(i,track[i],true)
+        for(let i=0;i<frameNumber;i++){
+            for(const e of renderList) e.state.update(i?delta:0)
+            renderStep(0)
+            await preload.saveImage({index:String(i).padStart(5,'0'),data:cv.toDataURL('image/png')})
+            preload.sendExportProgress({step:1,frameIndex:i+1})
         }
-        playAnimation(0, animation, false)
-        // 手动推进一帧并渲染(不依赖 rAF)
-        const step = (dt) => {
-            for (const e of renderList) e.update(dt);
-            renderStep(0);
-        };
-        step(0);
-        await new Promise(r => setTimeout(r, 150))
-        animate(step)
-    })
-
-    async function animate(step) {
-        if (frameIndex >= frameNumber) {
-            preload.sendExportProgress({step: 2})
-            preload.executeExport({format, framerate, animation, output})
-            return
+        preload.sendExportProgress({step:2})
+        await preload.executeExport({format,framerate,animation,output})
+    } catch(e) {
+        await preload.abortExport(e.message)
+    } finally {
+        exporting=false
+        if(original && renderList[0]?.data.findAnimation(original.name)) {
+            playAnimation(0,original.name,original.loop)
+            renderList[0].state.getCurrent(0).trackTime=original.time
         }
-        const data = cv.toDataURL('image/png')
-        await preload.saveImage({
-            index: String(frameIndex++).padStart(5, '0'),
-            data
-        })
-        preload.sendExportProgress({step: 1, frameIndex})
-        step(delta)
-        animate(step)
     }
 }
 
 function reload() {
+    if(exporting || loading)return
+    for(const tex of glTextures.splice(0))tex.dispose()
+    currentStem=''
+    currentSkin=null
+    track={current:0}
+    for(let i=0;i<=6;i++) { trackAlpha[i]=1; trackBlend[i]=undefined }
+    syncTrackCtrl()
     resetZoom()
     resetSpeed()
     exporting = false
@@ -482,7 +508,7 @@ function reload() {
 initSpineRenderer();
 requestAnimationFrame(frame);
 if (typeof spine === 'undefined') {
-    alert('spine-webgl 4.2.43 runtime not loaded!');
+    alert(tr('Spine WebGL 4.2.43 运行库未加载。','Spine WebGL 4.2.43 runtime not loaded.'));
 }
 
 // ---- app 兼容对象(供 listener.js / operator.js) ----

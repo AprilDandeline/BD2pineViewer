@@ -176,3 +176,10 @@ progress::-webkit-progress-value {
         width: 100%;
     }
 }
+body{font-family:"Microsoft YaHei UI",sans-serif}
+.export-option.label{font-size:14px;align-items:flex-start;min-width:115px}
+.export-option.input{width:315px}
+.export-option.input select{max-width:290px}
+.export-option.button button{font-size:14px}
+#progress-show{font-size:14px}
+.export-progress-wrapper{max-width:100px}

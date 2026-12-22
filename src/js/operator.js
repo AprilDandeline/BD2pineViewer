@@ -1,10 +1,10 @@
 // spine操作函数 — 适配 spine-webgl 4.2.43 (缩放用相机 zoomF, 拖拽用 panX/panY)
 const setZoom = (scale) => {
-    zoomF = scale
+    zoomF = scale * INITIAL_SCALE(currentStem)
 }
 
 const resetZoom = () => {
-    zoomF = 1
+    zoomF = INITIAL_SCALE(currentStem)
     zoomInput.value = 100
     getById('zoom-show').innerText = '100%'
 }
@@ -16,6 +16,7 @@ const setSpeed = (speed) => {
 }
 
 const resetSpeed = () => {
+    currentSpeed = 1
     setSpeed(1)
     speedInput.value = 1
     getById('speed-show').innerText = '1.00x'
@@ -39,6 +40,7 @@ const setAlphaMode = (mode) => {
 }
 
 const setSkin = (skin) => {
+    currentSkin = skin
     renderList.forEach(a => {
         if (a.skel.data.skins.some(s => s.name === skin)) {
             a.skel.setSkinByName(skin)
@@ -48,7 +50,7 @@ const setSkin = (skin) => {
 }
 
 const resetPosition = () => {
-    panX = 0; panY = 0; zoomF = 1
+    fit()
 }
 
 // ============================================================
@@ -65,6 +67,7 @@ const getTrackBlend = (t) => (trackBlend[t] || (t === 0 ? 'first' : 'add'))
 
 // 查找某条 track 对应的独立实例（renderList 里标了 wbTrack 的条目）
 const findTrackEntry = (t) => {
+    if (Number(t) === 0) return renderList[0] || null
     for (const e of renderList) if (e.wbTrack === t) return e
     return null
 }
@@ -171,11 +174,13 @@ const refreshCurrentFile = () => {
 
 const pauseAnimation = () => {
     const speed = speedInput.value
-    if (currentSpeed.toString() === speed) {
+    if (+speed > 0) {
+        currentSpeed = +speed
         setSpeed(0)
         speedInput.value = 0
         getById('speed-show').innerText = '0.00x'
     } else {
+        currentSpeed = currentSpeed || 1
         setSpeed(currentSpeed)
         speedInput.value = currentSpeed
         getById('speed-show').innerText = currentSpeed.toFixed(2) + 'x'

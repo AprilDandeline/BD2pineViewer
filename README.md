@@ -1,5 +1,15 @@
 # BD2pineViewer — 棕色尘埃2 技能动画查看器
 
+## 1.2.2 分屏对比与双语界面
+
+搭配 [PyQt6 管理器](https://github.com/AprilDandeline/browndust2-spine-viewer-4.2) 1.2.2 使用。管理器目录下的 `SpineViewer-anosu/SpineViewer.exe` 为预览器入口。请先关闭旧预览器再启动新版。
+
+- 在管理器点 **分屏对比**，依次勾选 2–6 个 Mod，再点 **开始对比**。分屏窗口和普通预览可以同时打开。
+- 分屏可同步播放、同名动画和视角。拖动平移、滚轮缩放、双击归位。空格切换播放，左右键逐帧，Home 回到开头。可拖入骨架替换单栏。
+- 在预览窗口右上角或管理器的 **更多 → 语言 / Language** 中切换中文或 English。同一安装目录下的窗口共用 `ui-language.txt`，普通预览保留多轨叠加、预设和导出功能。
+
+Choose **English** at the top right of the viewer, or open **更多 → 语言 / Language** in the manager. Select **Compare**, choose 2–6 mods and click **Start comparison**. Use Space to play or pause and the arrow keys to step through frames.
+
 一个用于查看《棕色尘埃2》(Brown Dust 2) 角色技能动画的桌面工具。基于 [anosu/Spine-Viewer](https://github.com/anosu/Spine-Viewer)（MIT）改造，使用官方 [Spine runtime](https://esotericsoftware.com/spine)（spine-webgl 4.2.43）渲染。
 
 ## 功能特性
@@ -9,7 +19,7 @@
 - **逐轨控制**：每层独立透明度（α）、独立播放、混合模式
 - **叠加预设**：把当前多轨叠加方案保存为预设（按文件名隔离），一键还原；支持导出/导入 JSON 分享
 - **Refresh 一键刷新**：用过多轨叠加后，点一下即可回到单一动画查看，无需重新拖入文件
-- **动画导出**：导出为 GIF / WebM / 视频
+- **动画导出**：导出为 GIF / APNG / MP4
 - **背景色 / 皮肤 / 槽位透明度**：完整控制
 
 ## 目录结构

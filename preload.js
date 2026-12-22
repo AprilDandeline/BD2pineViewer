@@ -23,9 +23,15 @@ contextBridge.exposeInMainWorld('preload', {
     onReceiveExportOptions: (callback) => ipcRenderer.on('receive-export-options', (_event, options) => callback(options)),
     prepareExport: (id) => ipcRenderer.invoke('prepare-export', id),
     executeExport: (options) => ipcRenderer.invoke('ffmpeg', options),
-    onExportComplete: (callback) => ipcRenderer.on('export-complete', (_event) => callback()),
+    abortExport: message => ipcRenderer.invoke('abort-export',message),
+    onExportComplete: callback => ipcRenderer.on('export-complete', (_event,error) => callback(error)),
     
     // New IPC methods for Spine file loading
     onLoadSpineFile: (callback) => ipcRenderer.on('load-spine-file', (_event, filePath) => callback(filePath)),
     loadSpineFile: (filePath) => ipcRenderer.send('load-spine-file', filePath)
 });
+contextBridge.exposeInMainWorld('uiLanguage',{
+  initial:ipcRenderer.sendSync('ui:initial'),
+  choose:code=>ipcRenderer.invoke('ui:select',code),
+  changed:cb=>ipcRenderer.on('ui:language',(_,code)=>cb(code))
+})

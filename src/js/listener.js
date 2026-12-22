@@ -16,7 +16,7 @@ getById('main').addEventListener('drop', async (ev) => {
     if (isExporting) return
     ev.preventDefault()
     getById('mask').style.display = 'none'
-    const filePaths = Array.from(ev.dataTransfer.files).map(f => f.path).filter(p => p.endsWith('skel') || p.endsWith('json') || p.endsWith('atlas'))
+    const filePaths = Array.from(ev.dataTransfer.files).map(f => f.path).filter(p => /\.(skel|json|atlas|atlas\.txt)$/i.test(p))
     if (filePaths.length > 0) {
         const fileUrls = await getUrlsByPaths(filePaths)
         window.fileUrls = fileUrls
@@ -107,7 +107,7 @@ zoomInput.addEventListener('input', () => {
 speedInput.addEventListener('input', () => {
     let speed = +speedInput.value
     setSpeed(speed)
-    currentSpeed = speed
+    if(speed>0) currentSpeed = speed
     getById('speed-show').innerText = (+speedInput.value).toFixed(2) + 'x'
 })
 
@@ -148,9 +148,9 @@ function syncTrackCtrl() {
         blendEl.style.display = 'none'
         alphaEl.disabled = false
         if (cur === 0) {
-            getById('tc-hint').innerText = '基础层'
+            getById('tc-hint').innerText = tr('基础层','Base')
         } else {
-            getById('tc-hint').innerText = '独立层(透明叠加)'
+            getById('tc-hint').innerText = tr('独立层(透明叠加)','Overlay')
         }
     }
 }
@@ -186,14 +186,15 @@ preload.onReceiveExportOptions(exportAnimation)
 
 // 监听窗口最大化的切换
 preload.onMaximize(() => {
-    getById('maximize-icon').innerText = '❐'
+    getById('maximize-icon').innerText = '□'
 })
 
 preload.onUnMaximize(() => {
-    getById('maximize-icon').innerText = '▢'
+    getById('maximize-icon').innerText = '□'
 })
 
 preload.onExportComplete(() => {
+    exporting = false
     renderList.forEach(a => a.autoUpdate = true)
 })
 
@@ -202,3 +203,8 @@ preload.onExportWindowClosed(() => {
 })
 
 preload.onDebug(console.log)
+
+
+
+
+document.addEventListener('ui-language',()=>syncTrackCtrl())

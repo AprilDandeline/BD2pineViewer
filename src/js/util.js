@@ -9,7 +9,7 @@ const createTag = (e) => {
 
 const getFileUrl = async (filePath) => {
     const port = await preload.port()
-    return `http://localhost:${port}/${filePath.replaceAll('\\', '/')}`
+    return `http://localhost:${port}/${filePath.replaceAll('\\', '/').split('/').map(encodeURIComponent).join('/')}`
 }
 
 const getUrlsByPaths = async (paths) => {

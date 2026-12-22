@@ -29,3 +29,7 @@ src/js/_diag_*.js
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local UI preference (development)
+/ui-language.txt
+/ui-language.txt.*.tmp

@@ -2,17 +2,18 @@
 <html lang="zh">
 <head>
     <meta charset="UTF-8">
+    <script src="../js/language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/export.css">
-    <title>Export</title>
+    <title data-en="Export">导出</title>
 </head>
 <body>
 <div id="export-box">
     <div class="export-option label">
-        <label for="export-format">OutputFormat：</label>
-        <label for="export-framerate">FPS：</label>
-        <label for="export-animation">TargetAnimation：</label>
-        <label for="export-path">OutputDirectory：</label>
+        <label for="export-format" data-en="Format">导出格式</label>
+        <label for="export-framerate" data-en="Frame rate">帧率</label>
+        <label for="export-animation" data-en="Animation">目标动画</label>
+        <label for="export-path" data-en="Output folder">输出目录</label>
     </div>
     <div class="export-option input">
         <select id="export-format">
@@ -22,11 +23,11 @@
         </select>
         <input type="number" value="24" min="1" max="60" id="export-framerate">
         <select id="export-animation">
-            <option value="">--None--</option>
+            <option value="" data-en="No animation">无可用动画</option>
         </select>
         <span class="path-select">
             <input type="text" id="export-path">
-            <button onclick="selectExportPath()">Choose</button>
+            <button onclick="selectExportPath()" data-en="Browse">选择</button>
         </span>
     </div>
 
@@ -38,8 +39,8 @@
     </span>
 
     <span class="export-option button">
-        <button onclick="preload.closeExportWindow()" id="hide-export-box-button">Close</button>
-        <button onclick="getExportOptions()" id="export-button">Export</button>
+        <button onclick="preload.closeExportWindow()" id="hide-export-box-button" data-en="Close">关闭</button>
+        <button onclick="getExportOptions()" id="export-button" data-en="Export">导出</button>
     </span>
 </div>
 <script src="../js/util.js"></script>
