@@ -20,6 +20,11 @@ function translatePage(){
   document.dispatchEvent(new Event('ui-language'))
 }
 function uiError(err) {
+  if (err?.missingRuntime) return tr('找不到 Spine '+err.missingRuntime+' 运行库，请重新解压完整程序。','Spine '+err.missingRuntime+' runtime missing. Extract the complete app.')
+  if (err?.spineVersion !== undefined) {
+    const note=err.spineVersion ? tr('暂不支持 Spine ','Unsupported Spine version ')+err.spineVersion : tr('无法识别骨架版本','Missing or invalid skeleton version')
+    return note+tr('。请选择 Spine 4.1 或 4.2 导出的文件。','. Choose a Spine 4.1 or 4.2 export.')
+  }
   const text=String(err?.message||err)
   const file=text.split(/[\\/]/).pop().replace(/['"]$/,'')
   if(/ENOENT|not found/i.test(text))return tr('找不到文件，请检查图集和贴图。','File not found. Check the atlas and textures.')+(file!==text?' '+file:'')

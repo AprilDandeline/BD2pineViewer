@@ -7,6 +7,8 @@
 <title data-en="BD2pineViewer · Compare">BD2pineViewer · 分屏对比</title>
 <link rel="stylesheet" href="css/compare.css">
 <script defer src="assets/js/spine-webgl-4.2.43.js"></script>
+<script defer src="assets/js/spine-webgl-4.1.56.js"></script>
+<script defer src="js/spine-runtime.js"></script>
 <script defer src="js/compare.js"></script>
 </head>
 <body>
@@ -40,7 +42,7 @@
 </footer>
 <template id="panel">
   <article>
-    <div class="bar"><b></b><div class="name"></div><button class="replace" data-en="Replace">替换</button></div>
+    <div class="bar"><b></b><div class="name"></div><span class="spine-version"></span><button class="replace" data-en="Replace">替换</button></div>
     <div class="stage"><canvas></canvas><div class="message"></div><span class="scale"></span></div>
     <div class="opts"><select class="animation" aria-label="动画" data-aria="Animation"></select><select class="skin" aria-label="皮肤" data-aria="Skin"></select><span class="duration"></span></div>
   </article>

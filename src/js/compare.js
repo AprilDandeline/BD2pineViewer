@@ -66,8 +66,7 @@ function pose(p,seconds) {
     entry.trackTime=t
     state.apply(skel)
   }
-  skel.update(dt)
-  skel.updateWorldTransform(rewind?spine.Physics.reset:spine.Physics.update)
+  SpineRuntime.updateWorld(p.model, dt, rewind)
   p.lastTime=seconds
 }
 function bounds(p) {
@@ -83,7 +82,7 @@ function animatePanel(p,name) {
   const a=m.data.findAnimation(name)
   if(!a) return
   m.skel.setToSetupPose()
-  m.state=new spine.AnimationState(new spine.AnimationStateData(m.data))
+  m.state=SpineRuntime.newState(m.lib,m.data)
   m.entry=m.state.setAnimation(0,name,false)
   p.duration=a.duration
   p.anim.value=name
@@ -106,7 +105,8 @@ function changeAnimation(p) {
   panels.forEach(q=>q.dirty=true)
 }
 function redraw(p) {
-  const {ctx,renderer,canvas,view:v}=p
+  const {canvas,view:v}=p
+  const {ctx,renderer}=p.model
   const dpr=Math.min(1.5,window.devicePixelRatio||1)
   const w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr))
   if(canvas.width!==w) canvas.width=w
@@ -157,7 +157,7 @@ function display(p,text,error=false) {
   p.msg.textContent=text?text():""
   p.msg.classList.toggle('error',error)
 }
-async function texture(p,token,name) {
+async function texture(token,name) {
   const bytes=await api.image(token,name)
   const url=URL.createObjectURL(new Blob([bytes]))
   try {
@@ -168,33 +168,25 @@ async function texture(p,token,name) {
       img.onerror=()=>{clearTimeout(timer);reject(new Error('贴图解码失败 '+name))}
       img.src=url
     })
-    return new spine.GLTexture(p.ctx,img)
+    return img
   } finally { URL.revokeObjectURL(url) }
 }
 async function build(p,file,version) {
   const {token,text,data}=await api.load(p.i,file)
-  const textures=[]
+  let model
   try {
-    const atlas=new spine.TextureAtlas(text.replace(/^\uFEFF/,''))
-    for(const page of atlas.pages) {
-      if(p.version!==version) throw new Error('已切换文件')
-      const tex=await texture(p,token,page.name)
-      textures.push(tex)
-      page.setTexture(tex)
-    }
-    const find=atlas.findRegion.bind(atlas)
-    atlas.findRegion=name=>find(name)||atlas.regions.find(r=>r.name.trim()===name.trim())
-    const loader=new spine.AtlasAttachmentLoader(atlas)
-    const parsed=/\.skel$/i.test(file)
-      ?new spine.SkeletonBinary(loader).readSkeletonData(new Uint8Array(data))
-      :new spine.SkeletonJson(loader).readSkeletonData(JSON.parse(new TextDecoder().decode(data)))
-    const skel=new spine.Skeleton(parsed)
-    const skin=parsed.skins.find(x=>x.name!=='default') || parsed.skins[0]
-    if(skin) skel.setSkinByName(skin.name)
-    skel.setToSetupPose()
-    skel.updateWorldTransform(spine.Physics.reset)
-    return {skel,data:parsed,textures,pma:!!atlas.pages[0]?.pma}
-  } catch(err) {textures.forEach(t=>t.dispose());throw err}
+    const binary=/\.skel$/i.test(file)
+    const raw=binary ? new Uint8Array(data) : JSON.parse(new TextDecoder().decode(data))
+    model=await SpineRuntime.build(p.canvas,{alpha:true,antialias:false},text,raw,binary,async name=>{
+      if (p.version!==version) throw new Error('Superseded load')
+      return texture(token,name)
+    })
+    const skin=model.data.skins.find(x=>x.name!=='default') || model.data.skins[0]
+    if(skin) model.skel.setSkinByName(skin.name)
+    model.skel.setToSetupPose()
+    SpineRuntime.updateWorld(model,0,true)
+    return model
+  } catch(err) {model?.textures.forEach(t=>t.dispose());throw err}
   finally {api.release(token)}
 }
 function defaultAnim(data) {
@@ -209,11 +201,6 @@ async function load(p,item) {
   const prev={model:old,file:p.file,box:p.box,duration:p.duration,lastTime:p.lastTime}
   let model
   try {
-    if(!p.renderer) {
-      p.ctx=new spine.ManagedWebGLRenderingContext(p.canvas,{alpha:true,antialias:false})
-      if(!p.ctx.gl) throw new Error('WebGL 不可用')
-      p.renderer=new spine.SceneRenderer(p.canvas,p.ctx)
-    }
     model=await build(p,item.file,version)
     if(p.version!==version) {model.textures.forEach(t=>t.dispose());return}
     const preferred=($('syncAnim').checked && (active!==p ? active?.anim.value : panels.find(q=>q!==p && q.model)?.anim.value)) || p.anim.value
@@ -230,6 +217,7 @@ async function load(p,item) {
     const label=item.label || item.file.split(/[\\/]/).slice(-2,-1)[0]
     p.title.textContent=label || basename(item.file)
     p.title.title=item.file
+    p.el.querySelector('.spine-version').textContent=model.version
     old?.textures.forEach(t=>t.dispose())
     display(p,'')
     panels.forEach(q=>q.dirty=true)

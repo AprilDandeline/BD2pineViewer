@@ -1,4 +1,4 @@
-// spine操作函数 — 适配 spine-webgl 4.2.43 (缩放用相机 zoomF, 拖拽用 panX/panY)
+// spine操作函数 — 适配 spine-webgl 4.1 / 4.2 (缩放用相机 zoomF, 拖拽用 panX/panY)
 const setZoom = (scale) => {
     zoomF = scale * INITIAL_SCALE(currentStem)
 }
@@ -73,22 +73,29 @@ const findTrackEntry = (t) => {
 }
 
 const playAnimation = (track, animation, loop) => {
-    const base = renderList[0]
+    // A multi-file drop may contain animations exclusive to a different runtime.
+    const base = renderList.find(e => !e.wbTrack && e.data.findAnimation(animation))
     if (!base) return
     if (track === 0) {
-        // 基础层：复用第一个条目本身
-        base.state.timeScale = +speedInput.value
-        base.state.setAnimation(0, animation, loop)
-        // 若之前有叠加实例，保持它们
+        for (const e of renderList) {
+            if (e.wbTrack || !e.data.findAnimation(animation)) continue
+            e.state.timeScale = +speedInput.value
+            e.state.setAnimation(0, animation, loop)
+        }
         return
     }
     // 叠加层：为这条 track 创建/复用一个独立骨架实例
     let e = findTrackEntry(track)
+    if (e && e.wbBase !== base) {
+        clearAnimation(track)
+        e = null
+    }
     if (!e) {
         // 用同一个 skeletonData 新建实例（贴图完整，独立姿态）
-        const state = new spine.AnimationState(new spine.AnimationStateData(base.data))
-        const skel = new spine.Skeleton(base.data)
-        const entry = makeEntry(base.data, skel, state, base.name)
+        const state = SpineRuntime.newState(base.lib, base.data)
+        const skel = new base.lib.Skeleton(base.data)
+        const entry = makeEntry({lib:base.lib, version:base.version, family:base.family,
+            data:base.data, renderer:base.renderer, pma:base.pma, skel, state})
         entry.wbTrack = track
         entry.wbBase = base
         // 继承当前皮肤
@@ -128,7 +135,7 @@ const refreshTrackEntry = (t) => {
 // 清除某层：移除该 track 的独立实例（回到透明背景的下层）
 const clearAnimation = (trackIndex) => {
     if (trackIndex === 0) {
-        renderList.forEach(a => a.state.setEmptyAnimation(0))
+        renderList.forEach(a => a.state.setEmptyAnimation(0, 0))
         return
     }
     for (let i = renderList.length - 1; i >= 0; i--) {

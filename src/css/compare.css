@@ -47,3 +47,5 @@ header, .controls{flex-wrap:wrap}
 header strong{white-space:nowrap}
 #language {min-width:90px}
 @media(max-width:960px){header .bg span,#count{display:none}.links{gap:8px}header{font-size:12px}header label{gap:3px}.tips{gap:4px}.tips span:last-child{display:none}}
+
+.spine-version{color:#7ee2d1;font-size:11px;white-space:nowrap}

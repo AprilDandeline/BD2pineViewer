@@ -1,6 +1,16 @@
 # BD2pineViewer — 棕色尘埃2 技能动画查看器
 
-## 1.2.2 分屏对比与双语界面
+## 1.3.0 · Spine 4.1 / 4.2 双版本预览
+
+[下载 Windows x64 便携包或增量包](https://github.com/AprilDandeline/BD2pineViewer/releases)
+
+- **首次使用**　解压 `BD2pineViewer-1.3.0-win64.zip`，在 `BD2-Bilingual` 目录运行 `BD2pineViewer.exe`。完整包已包含管理器和预览器。
+- **从 1.2.2 升级**　关闭管理器及所有预览窗口，将 `BD2pineViewer-1.2.2-to-1.3.0.zip` 解压到 `BD2pineViewer.exe` 所在目录。合并同名目录，覆盖对应文件。个人配置保持不变。
+- **查看版本**　普通预览的标题栏和分屏窗口的每一栏都显示实际骨架版本。JSON 和 SKEL 会自动使用匹配的运行库，支持 4.1 与 4.2 同屏比较。保留原始版本号、同名图集及贴图目录。未知或不支持的版本会提示原因。
+
+Spine 4.1 and 4.2 JSON and SKEL files are detected per model, including in mixed-version comparisons. Use the full Windows x64 ZIP for a new installation. To upgrade from 1.2.2, close all windows and extract the update ZIP next to `BD2pineViewer.exe`.
+
+## 分屏对比与双语界面
 
 搭配 [PyQt6 管理器](https://github.com/AprilDandeline/browndust2-spine-viewer-4.2) 1.2.2 使用。管理器目录下的 `SpineViewer-anosu/SpineViewer.exe` 为预览器入口。请先关闭旧预览器再启动新版。
 
@@ -10,7 +20,7 @@
 
 Choose **English** at the top right of the viewer, or open **更多 → 语言 / Language** in the manager. Select **Compare**, choose 2–6 mods and click **Start comparison**. Use Space to play or pause and the arrow keys to step through frames.
 
-一个用于查看《棕色尘埃2》(Brown Dust 2) 角色技能动画的桌面工具。基于 [anosu/Spine-Viewer](https://github.com/anosu/Spine-Viewer)（MIT）改造，使用官方 [Spine runtime](https://esotericsoftware.com/spine)（spine-webgl 4.2.43）渲染。
+一个用于查看《棕色尘埃2》(Brown Dust 2) 角色技能动画的桌面工具。基于 [anosu/Spine-Viewer](https://github.com/anosu/Spine-Viewer)（MIT）改造，使用官方 [Spine runtime](https://esotericsoftware.com/spine)（spine-webgl 4.1.56 和 4.2.43）渲染。
 
 ## 功能特性
 
@@ -33,9 +43,10 @@ resources/app/
 ├── assets/            # 图标等静态资源
 └── src/
     ├── index.html     # 主界面
-    ├── renderer.js    # 渲染核心（spine-webgl 4.2.43）
+    ├── renderer.js    # 普通预览渲染
     ├── css/           # 样式
     ├── js/
+    │   ├── spine-runtime.js     # 版本识别、运行库选择与 WebGL 上下文管理
     │   ├── operator.js          # 动画/叠加/刷新操作
     │   ├── listener.js          # 事件监听
     │   ├── overlay-presets.js   # 叠加预设管理
@@ -44,8 +55,14 @@ resources/app/
     ├── pages/export.html
     └── assets/
         ├── image/otogi.ico
-        └── js/spine-webgl-4.2.43.js
+        ├── js/spine-webgl-4.1.56.js
+        ├── js/spine-webgl-4.2.43.js
+        └── js/SPINE-RUNTIMES-LICENSE.txt
 ```
+
+## 运行库维护
+
+4.1 运行库由 [Spine 官方 4.1 分支源码](https://github.com/EsotericSoftware/spine-runtimes/tree/77a5db0ec6d16331f5efbaa7662bba9355bd3424/spine-ts) 构建，4.2 沿用已有运行库。每个骨架的图集、解析器、动画状态和渲染器使用同一套运行库。两套脚本已随仓库提供。若需要重新生成 4.1 脚本，使用 Node 24 在本仓库根目录执行 `node maintenance/build41.cjs <对应提交的官方仓库根目录> src/assets/js`。
 
 ## 构建（Windows）
 
@@ -83,7 +100,7 @@ npm run package-portable
 
 本项目基于 MIT 许可的 [anosu/Spine-Viewer](https://github.com/anosu/Spine-Viewer) 修改而来，遵循 MIT 许可（见 `LICENSE`）。
 
-- [Spine runtime](https://esotericsoftware.com/spine) 版权归 Esoteric Software 所有
+- [Spine runtime](https://esotericsoftware.com/spine) 版权归 Esoteric Software 所有。请参阅 [Spine Runtimes 许可](src/assets/js/SPINE-RUNTIMES-LICENSE.txt)
 - 游戏资源（角色动画）版权归 NEOWIZ 所有，本工具不包含任何游戏资源
 
 ## 致谢

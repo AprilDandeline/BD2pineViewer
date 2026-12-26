@@ -6,6 +6,8 @@
     <title data-en="BD2 · Animation viewer">BD2  ·  动画预览</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="assets/js/spine-webgl-4.2.43.js"></script>
+<script src="assets/js/spine-webgl-4.1.56.js"></script>
+<script src="js/spine-runtime.js"></script>
     <link rel="stylesheet" href="./css/main.css">
 </head>
 <body>
@@ -14,6 +16,7 @@
         <img src="./assets/image/otogi.ico" alt="">
         <span data-en="BD2 · Animation viewer">BD2 · 动画预览</span>
     </span>
+    <span id="spine-version"></span>
     <select id="language" title="语言 / Language" aria-label="语言 / Language"><option value="zh">中文</option><option value="en">English</option></select>
     <button class="control-button minimize" title="最小化" data-hint="Minimize" onclick="preload.minimize()">–</button>
     <button class="control-button maximize" title="最大化或还原" data-hint="Maximize or restore" onclick="preload.toggleMaximize()" id="maximize-icon">□</button>

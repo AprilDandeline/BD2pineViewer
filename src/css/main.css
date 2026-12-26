@@ -879,3 +879,6 @@ header,#side {background:#333333}
 #fileInput[hidden] {display:none}
 #side .op-item {background:#404040}
 #side .row input[type=range] {flex:1}
+
+#spine-version{color:#7ee2d1;margin-right:15px;font-size:12px;white-space:nowrap}
+@media(max-width:720px){.title.icon span{display:none}}

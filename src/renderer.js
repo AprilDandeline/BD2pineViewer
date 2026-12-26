@@ -1,9 +1,4 @@
-// ============================================================================
-// BD2pineViewer renderer — Spine 4.2.43 (spine-webgl) 渲染核心
-// 替换 pixi-spine(4.1 运行时渲染 4.2 数据) → 官方 spine-webgl 4.2.43
-// 保留 BD2pineViewer 外壳逻辑(叠加/导出/拖拽/缩放/皮肤/动画/槽位alpha)
-// ============================================================================
-
+// Each entry keeps its own version-specific Spine WebGL objects.
 // ---- 全局变量(与旧版一致, 供 listener.js / operator.js 使用) ----
 let scene = getById('scene')
 let fileInput = getById('fileInput')
@@ -24,7 +19,7 @@ let superposition = false
 let currentSpeed = 1
 let exporting = false
 
-// ---- Spine 4.2.43 canvas + 渲染上下文 ----
+// ---- Spine canvas + 渲染上下文 ----
 const cv = document.createElement('canvas');
 cv.id = 'cv';
 scene.appendChild(cv);
@@ -33,7 +28,7 @@ cv.style.height = '100%';
 cv.style.display = 'block';
 cv.style.cursor = 'grab';
 
-let gl = null, renderer = null;
+let gl = null;
 const glTextures = [];               // setAlphaMode 用
 let panX = 0, panY = 0, zoomF = 1;
 let base = {x: 0, y: 0, w: 100, h: 100};
@@ -44,14 +39,6 @@ let currentStem = '';
 // 约会/开场动画(插图)类 mod: 文件名 illust_dating* 或 specialillust* → 实际显示为原生 50%。
 const isIllust = (stem) => /^(illust_dating|specialillust)/i.test(stem);
 const INITIAL_SCALE = (stem) => isIllust(stem) ? 0.5 : 1.0;
-
-const PH = () => spine.Physics ? spine.Physics.update : undefined;
-
-function initSpineRenderer() {
-    const ctx = new spine.ManagedWebGLRenderingContext(cv, {alpha: true, preserveDrawingBuffer: true});
-    gl = ctx.gl;
-    renderer = new spine.SceneRenderer(cv, ctx);
-}
 
 function loadTex(url) {
     return new Promise((res, rej) => {
@@ -64,32 +51,18 @@ function loadTex(url) {
     });
 }
 
-// 构建单个 spine 模型: atlas + (skel | json) → {data, skel, state}
-async function buildSpine(atlasText, binOrJson, isBinary, pageUrl) {
-    const atlas = new spine.TextureAtlas(atlasText);
-    for (const p of atlas.pages) {
-        const img = await loadTex(pageUrl(p.name));
-        const tex = new spine.GLTexture(gl, img);
-        p.setTexture(tex);
-        glTextures.push(tex);
-    }
-    const _find = atlas.findRegion.bind(atlas);
-    atlas.findRegion = n => _find(n) || atlas.regions.find(r => r.name.trim() === String(n).trim());
-    const loader = new spine.AtlasAttachmentLoader(atlas);
-    const data = isBinary
-        ? new spine.SkeletonBinary(loader).readSkeletonData(binOrJson)
-        : new spine.SkeletonJson(loader).readSkeletonData(binOrJson);
-    return {data, skel: new spine.Skeleton(data), state: new spine.AnimationState(new spine.AnimationStateData(data))};
-}
-
 // ---- 兼容 pixi Skeleton 包装(供 operator.js / listener.js 的旧接口) ----
 const renderList = [];   // = app.stage.children
-function makeEntry(data, skel, state, name) {
+function makeEntry(model) {
+    const {skel, state} = model
     const e = {
-        data, skel, state, name,
+        ...model,
         autoUpdate: true,
-        // pixi Spine.update(dt) 语义: 推进动画(完整一步)
-        update: (dt) => { state.update(dt); state.apply(skel); skel.updateWorldTransform(PH()); },
+        update(dt) {
+            state.update(dt)
+            state.apply(skel)
+            SpineRuntime.updateWorld(e, dt * state.timeScale)
+        },
         get skeleton() { return skel },
     };
     // scale 兼容: a.scale.x = v
@@ -106,11 +79,8 @@ function makeEntry(data, skel, state, name) {
 }
 
 // ---- 文件加载(旧版接口 loadFiles(fileUrls)) ----
-const fetchText = async (u) => (await fetch(u)).text();
 const dirOf = (u) => u.slice(0, u.lastIndexOf('/') + 1);
 const baseOf = (n) => n.replace(/\.(atlas\.txt|atlas|skel\.bytes|skel|bytes|json)$/i, '').split('/').pop();
-
-const fetchOK = async (u) => { try { const r = await fetch(u); return r.ok; } catch { return false; } };
 
 let loading = false;
 let pendingFiles = null;
@@ -119,45 +89,41 @@ const loadFiles = async (fileUrls) => {
     loading=true
     const count=glTextures.length
     const previous=currentStem
+    let committed=false
     try {
         if (!fileUrls.length) return;
-        const dirUrl = dirOf(fileUrls[0]);
-        // 本组文件
-        const skels = fileUrls.filter(u => /\.skel$/i.test(u));
-        const jsons = fileUrls.filter(u => /\.json$/i.test(u));
-        let atlasUrl = fileUrls.find(u => /\.atlas(\.txt)?$/i.test(u));
-        // 若未直接给出 atlas, 推导同目录同名 .atlas / .atlas.txt(与游戏文件布局一致)
-        if (!atlasUrl) {
-            const src0 = skels[0] || jsons[0];
-            if (src0) {
-                const stem = src0.replace(/\.(skel|json)$/i, '');
-                for (const cand of [stem + '.atlas', stem + '.atlas.txt']) {
-                    if (await fetchOK(cand)) { atlasUrl = cand; break; }
-                }
-            }
+        const srcs = fileUrls.filter(url => /\.(skel|json)$/i.test(url))
+        if (!srcs.length) {
+            alert(tr('未找到 .skel 或 .json 骨架文件。','No .skel or .json file found.'))
+            return
         }
-        if (!atlasUrl) { alert(tr('未在骨架旁找到同名 .atlas 或 .atlas.txt 图集。','No matching .atlas or .atlas.txt file found')); return; }
-        const atlasText = await fetchText(atlasUrl);
-        const srcs = [...skels, ...jsons];
-        if (!srcs.length) { alert(tr('未找到 .skel 或 .json 骨架文件。','No .skel or .json file found.')); return; }
-        // 记录当前骨架名(用于按 mod 类型决定初始缩放: 约会/开场动画 50%, 其余 1:1)
-        currentStem = baseOf(srcs[0]);
-
-        // 纹理 URL: 与 atlas 同目录
-        const pageUrl = (n) => {
-            const clean = n.split(/[\\/]/).pop();
-            return dirUrl + encodeURIComponent(clean);
-        };
-
-        const entries = [];
+        const atlases = fileUrls.filter(url => /\.atlas(\.txt)?$/i.test(url))
+        const entries = []
         for (const sUrl of srcs) {
-            const isBinary = /\.skel$/i.test(sUrl);
-            const raw = isBinary
-                ? new Uint8Array(await (await fetch(sUrl)).arrayBuffer())
-                : JSON.parse(await fetchText(sUrl));
-            const built = await buildSpine(atlasText, raw, isBinary, pageUrl);
-            entries.push(built);
+            const isBinary = /\.skel$/i.test(sUrl)
+            const response = await fetch(sUrl)
+            if (!response.ok) throw new Error('Skeleton file not found')
+            const raw = isBinary ? new Uint8Array(await response.arrayBuffer()) : await response.json()
+            const stem = sUrl.replace(/\.(skel|json)$/i, '')
+            let atlasUrl = atlases.find(u => u.replace(/\.atlas(\.txt)?$/i,'').toLowerCase() === stem.toLowerCase())
+            if (!atlasUrl && atlases.length===1 && srcs.length===1) atlasUrl=atlases[0]
+            if (!atlasUrl) atlasUrl = stem + '.atlas' // local server also resolves .atlas.txt
+            const atlasResponse = await fetch(atlasUrl)
+            if (!atlasResponse.ok) {
+                alert(tr('未在骨架旁找到同名 .atlas 或 .atlas.txt 图集。','No matching .atlas or .atlas.txt file found.'))
+                return
+            }
+            const built = await SpineRuntime.build(cv, {alpha:true,preserveDrawingBuffer:true},
+                await atlasResponse.text(), raw, isBinary, name => {
+                    const parts = name.split(/[\\/]/)
+                    if (parts.some(n => n==='..' || !n || n.includes(':'))) throw new Error('Invalid texture path')
+                    return loadTex(dirOf(atlasUrl) + parts.map(encodeURIComponent).join('/'))
+                })
+            entries.push(built)
+            glTextures.push(...built.textures)
         }
+        gl = entries[0].ctx.gl
+        currentStem = baseOf(srcs[0])
         if(!superposition) {
             for(const t of glTextures.splice(0,count)) t.dispose()
             slots.length=0
@@ -166,14 +132,16 @@ const loadFiles = async (fileUrls) => {
             getById('animation-track0').checked=true
             syncTrackCtrl()
         }
+        committed=true
         onLoaded(entries);
+        getById('spine-version').textContent='Spine '+[...new Set(renderList.map(e=>e.version))].join(' / ')
         window.fileUrls=fileUrls
     } catch (e) {
         currentStem=previous
-        for(const t of glTextures.splice(count))t.dispose()
         console.error('Load failed:', e);
         alert(tr('载入失败。','Load failed. ') + uiError(e));
     } finally {
+        if (!committed) for (const t of glTextures.splice(count)) t.dispose()
         loading=false
         if(pendingFiles){const next=pendingFiles;pendingFiles=null;loadFiles(next)}
     }
@@ -190,7 +158,8 @@ function onLoaded(builtList) {
 
     // 动画列表(并集, 保序)
     const animsMap = new Map();
-    for (const b of builtList) for (const a of b.data.animations) {
+    const sources = superposition ? [...renderList.filter(e => !e.wbTrack), ...builtList] : builtList
+    for (const b of sources) for (const a of b.data.animations) {
         animsMap.set(a.name, Math.max(animsMap.get(a.name) || 0, +a.duration.toFixed(3)));
     }
 
@@ -288,7 +257,7 @@ function onLoaded(builtList) {
 
     // 构建渲染条目
     const newEntries = builtList.map(b => {
-        const e = makeEntry(b.data, b.skel, b.state, b.data.skeleton ? b.data.skeleton.name : '');
+        const e = makeEntry(b);
         e.state.timeScale = +speedInput.value;
         e.state.data.defaultMix = +mixInput.value;
         return e;
@@ -307,7 +276,8 @@ function onLoaded(builtList) {
         }
         for (const e of newEntries) {
             e.state.timeScale = +speedInput.value;
-            try { e.state.setAnimation(0, idle, true); } catch (err) { console.warn('setAnimation failed:', err); }
+            const name = e.data.findAnimation(idle) ? idle : pickIdle(e.data)
+            if (name) e.state.setAnimation(0, name, true)
         }
     }
     if (!superposition) fit();
@@ -342,7 +312,7 @@ function fit() {
 
 // ---- 渲染 ----
 function renderStep(dt) {
-    if (!renderer || !gl) return;
+    if (!gl) return;
     const d = Math.min(devicePixelRatio || 1, 2);
     const w = cv.clientWidth * d | 0, h = cv.clientHeight * d | 0;
     if (cv.width !== w || cv.height !== h) {cv.width = w; cv.height = h}
@@ -353,39 +323,36 @@ function renderStep(dt) {
     gl.clear(gl.COLOR_BUFFER_BIT);
     if (!renderList.length) return;
 
-    // 独立实例叠加：每帧把所有叠加层的时间锁到基础层，消除卡顿与相位漂移。
-    // 用同一 dt 更新后强制对齐 trackTime，保证多层严格同步（循环重置也一致）。
-    const baseE = renderList[0];
-    if (baseE && baseE.state && baseE.state.getCurrent) {
-        const b = baseE.state.getCurrent(0);
-        if (b) {
-            for (let i = 1; i < renderList.length; i++) {
-                const e = renderList[i];
-                if (!e.wbTrack || !e.state || !e.state.getCurrent) continue;
-                const en = e.state.getCurrent(0);
-                if (en) en.trackTime = b.trackTime;
-            }
-        }
-    }
-
+    // 每个叠加层跟随所属骨架，允许同一画布混合多个版本。
     for (const e of renderList) {
-        if (e.autoUpdate && !exporting) e.state.update(dt);
-        e.state.apply(e.skel);
-        e.skel.updateWorldTransform(PH());
+        const elapsed = e.autoUpdate ? dt : 0
+        if (!exporting) e.state.update(elapsed)
+        if (e.wbBase) {
+            const b = e.wbBase.state.getCurrent(0)
+            const layer = e.state.getCurrent(0)
+            if (b && layer) layer.trackTime = b.trackTime
+        }
+        e.state.apply(e.skel)
+        SpineRuntime.updateWorld(e, elapsed * e.state.timeScale)
     }
 
-    const cam = renderer.camera;
-    cam.setViewport(w, h);
-    cam.zoom = Math.max(base.h * 1.15 / h, base.w * 1.15 / w) / zoomF;
-    // panX/panY 以"世界单位"累计(1 世界单位 = 1/zoom 屏幕物理像素, spine 正交投影半宽 = zoom*vw/2)。
-    // 拖动时按 dx*d*zoom 累加(见 pointermove), 使模型严格跟随鼠标(1:1, 与缩放无关)。
-    // 符号: 正交相机 y 轴向上, 拖动右 → 模型右移(世界 x 增), 拖动下 → 模型下移(世界 y 减)。
-    cam.position.x = base.x + panX;
-    cam.position.y = base.y + panY;
-    cam.update();
-    renderer.begin();
-    for (const e of renderList) renderer.drawSkeleton(e.skel, false);
-    renderer.end();
+    // Preserve draw order even when a user appends files from different families.
+    let renderer = null
+    for (const e of renderList) {
+        if (renderer !== e.renderer) {
+            renderer?.end()
+            renderer = e.renderer
+            const cam = renderer.camera
+            cam.setViewport(w, h)
+            cam.zoom = Math.max(base.h * 1.15 / h, base.w * 1.15 / w) / zoomF
+            cam.position.x = base.x + panX
+            cam.position.y = base.y + panY
+            cam.update()
+            renderer.begin()
+        }
+        renderer.drawSkeleton(e.skel, e.pma)
+    }
+    renderer?.end()
 }
 
 function frame(t) {
@@ -456,8 +423,10 @@ async function exportAnimation(options) {
     const speed = +speedInput.value
     const delta = 1 / framerate
     const frameNumber = Math.max(1, Math.floor(duration / speed / delta))
-    const baseEntry=renderList[0]?.state.getCurrent(0)
-    const original=baseEntry && {name:baseEntry.animation.name,time:baseEntry.trackTime,loop:baseEntry.loop}
+    const originals=renderList.filter(e=>!e.wbTrack).map(e=>{
+        const entry=e.state.getCurrent(0)
+        return {e,name:entry?.animation.name,time:entry?.trackTime,loop:entry?.loop}
+    })
     try {
         if(!Number.isFinite(frameNumber) || speed<=0) throw Error(tr('请设置有效的播放速度','Choose a valid playback speed.'))
         exporting=true
@@ -467,7 +436,7 @@ async function exportAnimation(options) {
         for(let i=1;i<=6;i++) if(track[i]) playAnimation(i,track[i],true)
         for(let i=0;i<frameNumber;i++){
             for(const e of renderList) e.state.update(i?delta:0)
-            renderStep(0)
+            renderStep(i?delta:0)
             await preload.saveImage({index:String(i).padStart(5,'0'),data:cv.toDataURL('image/png')})
             preload.sendExportProgress({step:1,frameIndex:i+1})
         }
@@ -477,9 +446,9 @@ async function exportAnimation(options) {
         await preload.abortExport(e.message)
     } finally {
         exporting=false
-        if(original && renderList[0]?.data.findAnimation(original.name)) {
-            playAnimation(0,original.name,original.loop)
-            renderList[0].state.getCurrent(0).trackTime=original.time
+        for (const {e,name,time,loop} of originals) {
+            if (name && e.data.findAnimation(name)) e.state.setAnimation(0,name,loop).trackTime=time
+            else e.state.clearTrack(0)
         }
     }
 }
@@ -488,6 +457,7 @@ function reload() {
     if(exporting || loading)return
     for(const tex of glTextures.splice(0))tex.dispose()
     currentStem=''
+    getById('spine-version').textContent=''
     currentSkin=null
     track={current:0}
     for(let i=0;i<=6;i++) { trackAlpha[i]=1; trackBlend[i]=undefined }
@@ -505,11 +475,7 @@ function reload() {
 }
 
 // ---- 启动 ----
-initSpineRenderer();
 requestAnimationFrame(frame);
-if (typeof spine === 'undefined') {
-    alert(tr('Spine WebGL 4.2.43 运行库未加载。','Spine WebGL 4.2.43 runtime not loaded.'));
-}
 
 // ---- app 兼容对象(供 listener.js / operator.js) ----
 const app = {

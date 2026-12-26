@@ -1,4 +1,4 @@
-// 事件监听 — 适配 spine-webgl 4.2.43 渲染核心
+// 事件监听 — 适配 spine-webgl 4.1 / 4.2 渲染核心
 
 // 监听拖拽文件
 getById('main').addEventListener('dragover', (ev) => {
@@ -19,7 +19,6 @@ getById('main').addEventListener('drop', async (ev) => {
     const filePaths = Array.from(ev.dataTransfer.files).map(f => f.path).filter(p => /\.(skel|json|atlas|atlas\.txt)$/i.test(p))
     if (filePaths.length > 0) {
         const fileUrls = await getUrlsByPaths(filePaths)
-        window.fileUrls = fileUrls
         loadFiles(fileUrls)
     }
 })
@@ -28,7 +27,6 @@ getById('main').addEventListener('drop', async (ev) => {
 preload.onLoadSpineFile(async (filePath) => {
     if (isExporting) return;
     const fileUrls = await getUrlsByPaths([filePath]);
-    window.fileUrls = fileUrls;
     loadFiles(fileUrls);
 });
 
@@ -42,7 +40,6 @@ fileInput.addEventListener('change', async () => {
     if (fileInput.files.length > 0) {
         let filePaths = Array.from(fileInput.files).map(f => f.path)
         let fileUrls = await getUrlsByPaths(filePaths)
-        window.fileUrls = fileUrls
         loadFiles(fileUrls)
     }
 })
