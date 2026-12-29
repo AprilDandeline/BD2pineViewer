@@ -1,0 +1,170 @@
+#side #date-open:not([hidden]){
+    display:flex; width:100%; height:36px; padding:0 12px; margin:0 0 10px;
+    align-items:center; gap:9px; background:#254741; border-color:#488e82; color:#95f6df;
+    font:600 14px "Microsoft YaHei UI",sans-serif
+}
+#side #date-open:hover{background:#2a5b52}
+#date-open span:last-child{margin-left:auto;font-size:19px}
+#date-number{font:12px Consolas,monospace;color:#acf5e4}
+body.dating #side,body.dating #resolution,#date-panel [hidden],#date-panel[hidden],#side #date-open[hidden]{display:none!important}
+#scene{min-width:0}
+#date-panel{
+    --sea:#71e1ca;--gold:#ffcf88;
+    flex:0 0 clamp(248px,30vw,330px);min-width:0;overflow:auto;height:100%;
+    border-right:1px solid #262626;color:#e8edef;background:#333;font:13px/1.55 "Microsoft YaHei UI","Segoe UI",sans-serif;
+    font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+}
+#date-panel::-webkit-scrollbar,#date-spots::-webkit-scrollbar{display:block;width:5px}
+#date-panel::-webkit-scrollbar-thumb,#date-spots::-webkit-scrollbar-thumb{background:#777;border-radius:4px}
+.date-top,.date-row{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.date-top{position:sticky;top:0;background:#303030;z-index:1;padding:11px 13px;border-bottom:1px solid #494949}
+.date-top strong{font-size:14px;color:var(--sea)}
+.date-block{padding:12px 15px;border-bottom:1px solid #4a4a4a}
+.date-row+.date-row,.date-block summary+.date-row,#date-tool-row,#date-progress,#date-parts{margin-top:9px}
+#date-panel button,#date-panel select{
+    border:1px solid #606060;border-radius:5px;color:#f1f5f7;background:#444;cursor:pointer;
+    min-height:28px;padding:3px 9px;min-width:0;font:inherit;line-height:1.3
+}
+#date-panel button:hover,#date-panel select:hover{background:#555;border-color:#8f9c9b}
+#date-panel button:disabled,#date-panel select:disabled{opacity:.58;cursor:default}
+#date-panel button:focus-visible,#date-panel select:focus-visible{outline:2px solid var(--sea)}
+#date-panel select{background:#292929;flex:1}
+#date-panel button.on{background:var(--sea);color:#142922;border-color:var(--sea);font-weight:600}
+#date-stages,#date-spots{display:flex;gap:5px;flex-wrap:wrap}
+#date-stages{margin-top:8px}
+#date-panel #date-stages button{flex:1;min-width:28px;padding:3px 5px}
+#date-panel #date-stages button.other{border-style:dashed}
+#date-file{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#dee5e9;font-weight:600}
+#date-guide{background:#403b33;color:#ffe0ac;font-size:13px;border-left:3px solid var(--gold);margin-top:11px;padding:8px 10px;border-radius:2px 6px 6px 2px}
+#date-count,#date-clock,#date-paired,#date-status,#date-panel p,#date-keys,.date-auto{font-size:12px;color:#bec9cd}
+#date-count{margin-right:auto}
+#date-panel #date-hints{flex:0 1 auto;font-size:12px}
+#date-keys,#date-paired,#date-status,#date-info,#date-warn{margin-top:7px}
+#date-warn{color:#ffbf9e}
+#date-ani,#date-score{color:var(--sea)}
+#date-ani{font:600 13px Consolas,monospace}
+#date-clock{white-space:nowrap}
+.date-track{height:6px;background:#222;border-radius:4px;overflow:hidden;margin-top:5px}
+#date-bar{height:100%;background:var(--sea);transition:width .12s}
+#date-spots{max-height:148px;overflow:auto;margin-top:9px}
+#date-panel #date-spots button{min-width:34px;min-height:27px;font-size:12px;padding:3px 7px}
+#date-panel #date-spots button.gold{background:#59442e;border-color:#c69b5e;color:#ffdfaa}
+#date-panel #date-spots button.fresh{border-color:var(--sea)}
+#date-panel #date-spots button:hover{background:#35655d}
+#date-info{color:#d1e4df;font:12px/1.5 "Microsoft YaHei UI",sans-serif;min-height:18px}
+.date-auto{display:flex;align-items:center;gap:7px;cursor:pointer;margin-top:10px}
+.date-auto input{accent-color:var(--sea)}
+#date-panel summary{cursor:pointer;font-weight:600}
+#date-log{font:12px/1.6 Consolas,"Microsoft YaHei UI",sans-serif;color:#c7d0d5;margin-top:8px}
+#date-log li:first-child{color:#96e4d6}
+#date-panel p{padding:12px 15px}
+#date-marks{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#date-toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#fff;background:#1b2123ed;border:1px solid #708580;padding:9px 16px;border-radius:8px;pointer-events:none;max-width:90%;width:max-content}
+@media(max-width:840px){
+    #date-panel{flex-basis:244px;font-size:12px}
+    .date-block,.date-top{padding:9px}
+    .date-row{gap:4px}
+    #date-panel button,#date-panel select{padding:3px 5px}
+}
+/* Use simple disclosure controls instead of Electron 22's native summary marker. */
+#date-panel summary{display:block;list-style:none}
+#date-panel summary::before{content:"+";display:inline-block;width:18px;color:var(--sea)}
+#date-panel details[open] summary::before{content:"-"}
+
+/* Keep CJK font fallback explicit for mixed-language Mod and slot names. */
+#slots .slot-title,#animations label,#skins label,#date-file,#date-panel #date-status {
+    font-family:BD2Hangul,"Microsoft YaHei UI","Malgun Gothic","Yu Gothic UI","Segoe UI Symbol",sans-serif
+}
+.date-top button{white-space:nowrap}
+.date-top strong{text-align:center;overflow-wrap:normal}
+#date-panel .date-top button{padding:3px 7px}
+#date-panel .date-row button{white-space:nowrap}
+#date-panel #date-clock{font-size:11px}
+#date-panel #date-speed{min-width:58px}
+
+#date-mode-row,#date-branch-row,#date-variant-row{margin-top:8px}
+#date-panel #date-mode{color:var(--sea)}
+#date-panel .date-row select{max-width:100%;text-overflow:ellipsis}
+#date-panel #date-adapted{font:12px/1.6 "Microsoft YaHei UI",sans-serif;color:var(--sea);white-space:pre-line;margin-top:6px}
+#date-panel #date-spots button.extra:not(.gold){border-color:var(--sea);background:#224740}
+#date-panel #date-spots button.extra:after{content:"+";font-weight:bold;padding-left:3px}
+
+#date-panel #date-bone{min-width:0;flex:1;width:100%;box-sizing:border-box;height:29px;background:#292929;color:#eee;border:1px solid #666;border-radius:5px;padding:4px 7px;font:13px Consolas,"Microsoft YaHei UI",sans-serif}
+#date-panel #date-editor select,#date-panel #date-editor option{font-family:BD2Hangul,'Microsoft YaHei UI','Malgun Gothic','Yu Gothic UI','Segoe UI Symbol',sans-serif}
+#date-panel #date-editor button{flex:1}
+#date-edit-info{margin-top:7px;color:#bec9cd;font-size:12px}
+
+#date-panel #date-stages.named{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#date-panel #date-stages.named button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+
+#date-panel #date-stages.numbered button{padding-inline:1px;font-family:Arial,"Microsoft YaHei UI",sans-serif;font-weight:normal}
+
+#date-total,#date-move-tip,#date-shortcuts summary{font-size:12px;color:#bdc9cc}
+#date-total{margin-right:auto}
+#date-panel #date-untrack{padding:2px 6px;min-height:24px;color:var(--sea);font-size:12px}
+#date-panel #date-hints{max-width:43%}
+#date-move-tip{margin:7px 0 5px}
+#date-moves{max-height:clamp(156px,28vh,288px);overflow:auto;margin-top:6px;padding-right:2px;overscroll-behavior:contain}
+#date-moves::-webkit-scrollbar{display:block;width:5px}
+#date-moves::-webkit-scrollbar-thumb{background:#737575;border-radius:6px}
+#date-panel #date-moves .move-row{width:100%;display:block;text-align:left;background:#393939;border:1px solid #535656;border-radius:6px;margin-bottom:5px;padding:7px 8px;color:#f0f4f4;white-space:normal;font-size:12px;line-height:1.5}
+#date-panel #date-moves .move-row:disabled{opacity:1}
+#date-panel #date-moves .move-row:enabled:hover{background:#394947;border-color:#6ab9ac}
+#date-panel #date-moves .move-row.tracked{background:#403a31;border-color:#b79460}
+.move-head,.move-line{display:flex;align-items:center;flex-wrap:wrap;gap:3px 5px}
+.move-head{justify-content:space-between;color:var(--sea);margin-bottom:4px}
+.move-meta{color:#c4d0d2;font-size:11.5px}
+.move-arrow{color:#a9b5b5}
+.move-step{padding:1px 5px;background:#4a4d4e;border-radius:4px;white-space:normal}
+.move-step.next{background:var(--gold);color:#302619;font-weight:600}
+#date-shortcuts{margin-top:8px}
+#date-shortcuts summary{cursor:pointer}
+#date-info:empty{display:none}
+
+
+#date-panel #date-moves .move-row.short{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.move-row.short .move-head{margin:0}
+.move-row.short .move-line{max-width:100%}
+
+#date-panel .move-play::before,#date-long-list button span:first-child::before{display:inline-block;content:'';border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;vertical-align:middle}
+#date-long-list button span:first-child::before{margin-right:7px;border-width:4px 0 4px 6px;border-style:solid;border-color:transparent transparent transparent currentColor}
+/* 1.4.3: manual route and isolated playback have separate hit areas. */
+#date-coach{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:3px;margin:7px 0}
+#date-move-tip{margin:0}
+#date-panel #date-locate{padding:1px 5px;min-height:21px;font-size:12px;color:#ffda9b}
+#date-coach label{display:flex;align-items:center;gap:4px;color:#bee7dd;font-size:12px;cursor:pointer}
+#date-coach input,#date-seek{accent-color:var(--sea);margin:0}
+#date-panel .move-wrap{display:flex;gap:4px;margin:0 0 6px;align-items:stretch;min-width:0}
+#date-panel #date-moves .move-wrap .move-row{flex:1;min-width:0;width:auto;margin:0}
+#date-panel #date-moves .authored .move-row:not(.tracked){border-left:3px solid #75c9b7;background:#303e3c}
+#date-panel #date-moves .move-play{flex:0 0 34px;padding:0;background:#27423f;border-color:#446a64;color:var(--sea);font-size:14px}
+#date-panel #date-moves .move-play:hover,#date-panel #date-long-list button:hover{color:white;border-color:var(--sea);background:#305950}
+#date-panel .move-row.tracked .move-head b{color:#ffe0aa}
+#date-moves{max-height:clamp(175px,31vh,325px)}
+#date-panel #date-demo{padding:8px 10px;margin:8px 0;border:1px solid #4c8177;background:#223c36;border-radius:6px}
+#date-demo-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#a7f4df;font-size:12px}
+#date-seek{display:block;width:100%;margin:7px 0;cursor:pointer}
+#date-panel #date-demo button{padding:2px 6px;min-height:23px;background:#254a42;color:#c0ffef;border-color:#517c71;font-size:12px}
+#date-panel #date-demo button:hover{background:#357467}
+#date-time{font-size:11px;text-align:right}
+#date-long{margin-top:9px}
+#date-long summary{font-size:12px;color:var(--sea)}
+#date-long-list{margin-top:6px;max-height:169px;overflow-y:auto;overscroll-behavior:contain}
+#date-panel #date-long-list button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:4px;font-size:12px;background:#333e3c;color:#caf3eb;text-align:left;padding:6px 8px}
+#date-long-list span:last-child{color:#c7dad6;white-space:nowrap;font-size:11px}
+#date-long-list span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#date-panel.is-demo #date-shortcuts,#date-panel.is-demo #date-progress{display:none!important}
+#date-panel #date-stages.named button{overflow:hidden;text-overflow:ellipsis}
+#date-panel #date-clock{flex-shrink:0}
+#date-panel .move-head{flex-direction:column;align-items:flex-start}
+#date-panel .move-meta{line-height:1.35}
+#date-panel #date-moves .move-row.short .move-line{flex-wrap:wrap}
+#date-panel .move-step{max-width:100%;overflow-wrap:anywhere}
+
+body.dating #cv {position:relative}
+#date-backdrop {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#date-backdrop[hidden] {display:none!important}
+#date-panel .date-zoom-row {gap:8px;align-items:center}
+#date-panel .date-zoom-row button {flex:0 0 27px;min-width:0;padding:0;height:26px;font-size:17px;line-height:1}
+#date-zoom {flex:1;min-width:0;width:70px;margin:0;accent-color:var(--sea);cursor:pointer}
+#date-zoom-num {text-align:right;color:var(--sea);min-width:40px;font:600 12px Consolas,monospace}
