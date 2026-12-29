@@ -1,0 +1,26 @@
+/Data/
+/dist/
+/build/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+*.spec
+*.sqlite3*
+*.log
+*.url
+*.tmp
+*.lock
+*.exe
+*.zip
+*.sha256
+.env
+.env.*
+/Tools/
+/mods/
+.vscode/
+.idea/
+# Local artwork stays optional in a public checkout.
+/Catalog/heads/
+/Catalog/portraits/
+
