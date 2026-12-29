@@ -1,4 +1,14 @@
 # BD2pineViewer — 棕色尘埃2 技能动画查看器
+## 1.5.1 Lite · 服装图鉴与互动预览
+
+[下载 Windows x64 便携版 / Download](https://github.com/AprilDandeline/BD2pineViewer/releases/tag/v1.5.1) · [使用说明](./lite/使用说明.md) · [Lite 源码与构建](./lite/)
+
+下载 **BD2pineViewer-1.5.1-Lite.zip**，完整解压到独立目录，运行 **BD2pineViewer.exe**。在右上角设置中选择 Mod 根目录。完整包带有 206 张小头像和 189 张封面，支持服装分类、约会触点提示、Spine 4.1 / 4.2 预览与分屏对比。替换程序旁的角色 CSV 后按 F5 刷新。
+
+Extract the entire Lite ZIP into a new writable folder and run **BD2pineViewer.exe**. Select your mods folder under Settings. Choose two mods and press Ctrl + Enter to compare them. Use the language menu to switch between Chinese and English.
+
+> Lite 的管理器和预览器都在 [lite](./lite/) 目录中。以下内容保留供使用旧版 Electron 工程的用户查阅。
+
 
 ## 1.3.0 · Spine 4.1 / 4.2 双版本预览
 

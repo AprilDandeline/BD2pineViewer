@@ -1,0 +1,24 @@
+#header .view-full{display:grid;place-items:center;background:none;color:#ddd;border:0;cursor:pointer;border-radius:4px;width:30px;height:30px;margin-right:9px}
+#header .view-full:hover{background:#4b4b4b;color:white}
+#header #language{margin-right:5px}
+#date-panel .lite-row{display:flex;gap:4px;align-items:center;margin:8px 0 4px}
+#date-panel .lite-row button{flex:1;font-size:12px;padding:4px 2px}
+#lite-float{display:none}
+body.immersive.dating #date-panel,body.immersive.dating #header{display:none!important}
+body.immersive.dating #main{height:100dvh;top:0;inset:0}
+body.immersive.dating #lite-float{display:flex;position:fixed;top:12px;right:15px;gap:5px;align-items:center;z-index:200;opacity:.6;transition:opacity .2s;padding:4px;border:1px solid #ffffff21;border-radius:10px;background:#111821da}
+#lite-float:hover{opacity:1!important}
+#lite-float button,#lite-float select,.lite-modal button,.lite-modal select,.lite-modal input{font:13px 'Microsoft YaHei UI',sans-serif;padding:5px 9px;background:#253237;color:#eee;height:30px;width:auto;border:1px solid #465363;border-radius:6px;cursor:pointer}
+#lite-float select{max-width:190px}
+#lite-float button:hover,.lite-modal button:hover{background:#356058}
+#lite-float button:last-child,.lite-modal button:last-child{background:#8cead4;color:#173732}
+dialog.lite-modal{background:#1b2026;color:#ebf2f3;position:fixed;inset:0;margin:auto;border:1px solid #45515a;border-radius:14px;padding:22px;width:min(455px,95vw);font:14px/1.6 'Microsoft YaHei UI',sans-serif;z-index:300}
+dialog.lite-modal::backdrop{background:#0009}
+dialog.lite-modal label,dialog.lite-modal footer{display:flex;gap:8px;justify-content:space-between;margin:13px 0}
+dialog.lite-modal footer{justify-content:flex-end;margin-bottom:0}
+dialog.lite-modal h2{font-size:16px;margin-bottom:12px}
+dialog.lite-modal p,#outProgress{font-size:13px;color:#b4cbd1;overflow-wrap:anywhere}
+dialog.lite-modal select{max-width:300px}
+dialog.lite-modal button:disabled{opacity:.5}
+#lite-float [hidden]{display:none!important}
+@media(max-width:850px){body.immersive.dating #lite-float{flex-wrap:wrap;max-width:95vw}}

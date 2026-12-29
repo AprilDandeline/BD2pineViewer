@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>BD2pineViewer · 服装与模组</title><link rel="stylesheet" href="app.css"><link rel="icon" href="viewer/assets/image/logo.png"><meta name="theme-color" content="#252525"><meta name="color-scheme" content="dark"><script defer src="desktop.js"></script></head>
+<body><aside><div class="brand"><img src="viewer/assets/image/logo.png" alt="" width="34" height="34"><div>BD2<span>pine</span>Viewer<small>Lite　1.5.1</small></div></div>
+<nav id="nav"></nav>
+<div class="foot"><div id="meter"></div><div class="line"><i id="progress"></i></div></div>
+</aside><main><header><div id="headline"></div><div class="right"><div class="right" id="tools"></div><select id="language" title="语言 / Language" aria-label="语言 / Language"><option value="zh">中文</option><option value="en">English</option></select><button class="bare icon" data-do="config" id="settings" title="资料库设置"></button></div></header>
+<div class="bar"><label class="search"><span id="magnify"></span><input type="search" id="query" autocomplete="off" placeholder="搜索角色、服装、资源编号、作者或备注"><kbd>Ctrl K</kbd></label><select id="sort" title="排序"><option value="time">最近修改</option><option value="count">版本数量</option><option value="name">名称排序</option><option value="recent">最近浏览</option></select><button id="filters" data-do="filters"></button><div id="mode"></div></div>
+<div id="cats"></div><div id="custom"></div>
+<section id="viewport"><div id="results"></div></section>
+<div id="tray"></div></main>
+<dialog id="sheet"></dialog><div id="toast" role="status" hidden></div><script type="module" src="app.js"></script></body></html>

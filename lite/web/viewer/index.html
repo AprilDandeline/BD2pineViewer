@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<link rel="icon" href="assets/image/logo.png">
+    <meta charset="UTF-8">
+    <script src="bridge.js"></script>
+<script src="js/language.js"></script>
+    <title data-zh="BD2  ·  动画预览" data-en="BD2 · Animation viewer">BD2  ·  动画预览</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="assets/js/spine-webgl-4.2.43.js"></script>
+<script src="assets/js/spine-webgl-4.1.56.js"></script>
+<script src="js/spine-runtime.js"></script>
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="dating/panel.css">
+<link rel="stylesheet" href="lite.css"><meta name="theme-color" content="#333333"><meta name="color-scheme" content="dark"><script defer src="../desktop.js"></script></head>
+<body>
+<header id="header">
+    <span class="title icon">
+        <img src="./assets/image/logo.png" alt="">
+        <span data-en="BD2 · Animation viewer">BD2 · 动画预览</span>
+    </span>
+    <span id="spine-version"></span>
+    <select id="language" title="语言 / Language" aria-label="语言 / Language"><option value="zh">中文</option><option value="en">English</option></select>
+    <button class="view-full" id="viewer-full" data-hint="Toggle fullscreen" title="切换全屏" aria-label="全屏" data-aria="Fullscreen" onclick="preload.toggleMaximize()"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+</header>
+<main id="main">
+    <div id="mask" data-en="Drop a SKEL or JSON file here">拖入 SKEL 或 JSON 文件</div>
+    <div id="side">
+        <button id="date-open" hidden><span data-en="Dating interaction">约会互动</span><span id="date-number"></span><span>›</span></button>
+        <div class="row">
+            <input type="file" id="fileInput" multiple accept=".json,.skel,.atlas,.txt" hidden>
+            <button class="openFile" data-en="Open file" onclick="preload.choose().then(p=>p&&loadFiles([p]))">打开文件</button>
+            <span style="display:flex;gap: 7px">
+                <span data-en="Overlay">追加</span>
+                <span class="i-checkbox-wrap" style="margin-bottom: 2px">
+                    <input type="checkbox" id="superposition" class="i-checkbox">
+                    <label for="superposition" class="i-label"></label>
+                </span>
+            </span>
+            <button onclick="reload()" data-en="Reset">重置</button>
+        </div>
+        <div class="row">
+            <label for="zoom" class="option-label" data-en="Zoom">缩放</label>
+            <input type="range" id="zoom" value="100" min="10" max="500" step="1">
+            <span id="zoom-show" class="option-value">100%</span>
+            <button onclick="resetZoom()" data-en="Reset">重置</button>
+        </div>
+        <div class="row">
+            <label for="speed" class="option-label" data-en="Speed">速度</label>
+            <input type="range" id="speed" value="1" min="0" max="5" step="0.01">
+            <span id="speed-show" class="option-value">1.00x</span>
+            <button onclick="resetSpeed()" data-en="Reset">重置</button>
+        </div>
+        <div class="row">
+            <label for="default-mix" class="option-label" data-en="Mix">过渡</label>
+            <input type="range" id="default-mix" value="0" min="0" max="2" step="0.1">
+            <span id="default-mix-show" class="option-value">0.0s</span>
+            <button onclick="resetMix()" data-en="Reset">重置</button>
+        </div>
+        <div class="row">
+            <span data-en="Alpha mode">透明模式</span>
+            <span class="option-bar">
+                <label class="alpha-mode-radio" for="NPM" id="NPM-label">NPM</label>
+                <label class="alpha-mode-radio checked" for="UNPACK" id="UNPACK-label" data-en="Straight">直通</label>
+                <label class="alpha-mode-radio" for="PMA" id="PMA-label">PMA</label>
+                <input type="radio" name="alpha-mode" id="NPM" value="0" style="display: none">
+                <input type="radio" name="alpha-mode" id="UNPACK" value="1" style="display: none" checked>
+                <input type="radio" name="alpha-mode" id="PMA" value="2" style="display: none">
+            </span>
+        </div>
+        <div class="row">
+            <label for="colorInput" data-en="Background">背景颜色</label>
+            <span class="bg-wrap">
+                <span data-en="Transparent">透明</span>
+                <span class="i-checkbox-wrap">
+                    <input type="checkbox" id="bg-transparent" class="i-checkbox" checked>
+                    <label for="bg-transparent" class="i-label"></label>
+                </span>
+                <input type="color" id="colorInput" value="#616066">
+            </span>
+        </div>
+        <div class="row">
+            <button onclick="resetPosition()" style="width: 70px" data-en="Recenter">画面归位</button>
+            <button onclick="pauseAnimation()" style="width: 70px" data-en="Play / Pause">暂停 / 播放</button>
+            <button onclick="refreshCurrentFile()" style="width: 70px" title="重新加载当前文件，回到单一动画查看" data-hint="Reload this file and return to single-animation playback" data-en="Refresh">刷新</button>
+        </div>
+
+        <div class="col">
+            <span class="animation-label" data-en="Skins">皮肤</span>
+            <ol class="list" id="skins"></ol>
+        </div>
+        <div class="col">
+            <div class="row-label">
+                <span data-en="Animation">动画</span>
+                <ol class="track-wrap">
+                    <li>
+                        <input type="radio" name="track" id="animation-track0" value="0" class="track-radio" checked>
+                        <label for="animation-track0" class="animation-track">0</label>
+                    </li>
+                    <li>
+                        <input type="radio" name="track" id="animation-track1" value="1" class="track-radio">
+                        <label for="animation-track1" class="animation-track">1</label>
+                    </li>
+                    <li>
+                        <input type="radio" name="track" id="animation-track2" value="2" class="track-radio">
+                        <label for="animation-track2" class="animation-track">2</label>
+                    </li>
+                    <li>
+                        <input type="radio" name="track" id="animation-track3" value="3" class="track-radio">
+                        <label for="animation-track3" class="animation-track">3</label>
+                    </li>
+                    <li>
+                        <input type="radio" name="track" id="animation-track4" value="4" class="track-radio">
+                        <label for="animation-track4" class="animation-track">4</label>
+                    </li>
+                    <li>
+                        <input type="radio" name="track" id="animation-track5" value="5" class="track-radio">
+                        <label for="animation-track5" class="animation-track">5</label>
+                    </li>
+                    <li>
+                        <input type="radio" name="track" id="animation-track6" value="6" class="track-radio">
+                        <label for="animation-track6" class="animation-track">6</label>
+                    </li>
+                </ol>
+                <button onclick="openExportWindow()" data-en="Export">导出</button>
+            </div>
+            <!-- 逐轨叠加控制：alpha + 混合模式 -->
+            <div class="track-ctrl" id="track-ctrl">
+                <span class="track-ctrl-label"><span data-en="Track">轨道</span> <b id="tc-cur">0</b></span>
+                <span class="track-ctrl-alpha">
+                    <span class="wb-alpha-tag">α</span>
+                    <input type="range" id="track-alpha" min="0" max="100" step="1" value="100">
+                    <span id="track-alpha-val" class="track-alpha-val">1.00</span>
+                </span>
+                <select id="track-blend" class="track-blend" title="混合模式" data-hint="Blend mode">
+                    <option value="add" data-en="Add">叠加</option>
+                    <option value="replace" data-en="Replace">覆盖</option>
+                    <option value="setup" data-en="Setup">重置</option>
+                </select>
+                <span id="tc-hint" class="tc-hint"></span>
+            </div>
+            <ol class="list" id="animations"></ol>
+            <!-- 叠加预设面板 -->
+            <div class="op-panel" id="overlay-presets"></div>
+        </div>
+        <div class="col">
+            <span class="row-label">
+                <span data-en="Slots">槽位</span>
+                <button onclick="resetSlots()" data-en="Reset">重置</button>
+            </span>
+            <ol class="list" id="slots"></ol>
+        </div>
+    </div>
+        <aside id="date-panel" hidden aria-label="约会互动" data-aria="Dating interaction">
+        <div class="date-top">
+            <button id="date-close" data-en="‹ Preview">‹ 普通预览</button>
+            <strong data-en="Dating">约会互动</strong>
+            <button id="date-reset" data-en="Restart">重来</button>
+        </div>
+        <div class="date-block">
+            <div id="date-file"></div>
+    <div class="lite-row"><button id="date-full" data-en="Focus F">沉浸 F</button><button id="date-area" data-en="Zones">触区</button><button id="date-voice" data-en="Voice">语音</button><button id="date-silent" data-en="Mute">静音</button></div>
+            <div id="date-stages"></div>
+            <div class="date-row" id="date-mode-row">
+                <label for="date-mode" data-en="Bindings">触点规则</label>
+                <select id="date-mode">
+                    <option value="mod" data-en="Adapt to Mod">Mod 自适应</option>
+                    <option value="base" data-en="Base rules">原版规则</option>
+                </select>
+            </div>
+            <div class="date-row" id="date-tool-row"><label for="date-tool" data-en="Tool">工具</label><select id="date-tool"></select></div>
+            <div id="date-progress" hidden>
+                <div class="date-row"><span id="date-meter"></span><b id="date-score"></b></div>
+                <div class="date-track"><div id="date-bar"></div></div>
+            </div>
+            <div class="date-row" id="date-variant-row" hidden>
+                <label for="date-variant" data-en="Variants">动作变体</label>
+                <select id="date-variant"></select>
+            </div>
+            <div id="date-warn" hidden></div>
+        </div>
+        <div class="date-block">
+            <div class="date-row">
+                <strong data-en="Moves">搓招表</strong><span id="date-total"></span>
+                <button id="date-untrack" hidden data-en="Auto">自动</button>
+                <select id="date-hints" aria-label="触点显示" data-aria="Show markers">
+                    <option value="all" data-en="All markers">显示全部</option>
+                    <option value="next" data-en="Guide only">只看引导</option>
+                    <option value="off" data-en="No markers">隐藏标记</option>
+                </select>
+            </div>
+            <div id="date-guide" aria-live="polite"></div>
+            <div id="date-coach">
+                <span id="date-move-tip" data-en="Route · guide    ▶ · preview">点路线跟随金圈</span>
+                <button id="date-locate" data-en="Locate" hidden>定位</button>
+                <label title="等到下一触点出现时暂停动作"><input id="date-wait" type="checkbox" checked><span data-en="Wait for me">等我接招</span></label>
+            </div>
+            <div id="date-demo" hidden>
+                <div class="date-row"><strong id="date-demo-title"></strong><button id="date-end-demo" data-en="Stop">停止</button></div>
+                <input id="date-seek" type="range" min="0" max="1000" step="1" aria-label="试播进度" data-aria="Preview progress">
+                <div class="date-row"><button id="date-freeze" data-en="Pause">暂停</button><button id="date-replay" data-en="Restart">重播</button><span id="date-time"></span></div>
+            </div>
+            <div id="date-moves"></div>
+            <details id="date-long">
+                <summary><span data-en="Play a clip">长动画试播</span> <span id="date-long-count"></span></summary>
+                <div id="date-long-list"></div>
+            </details>
+            <details id="date-shortcuts">
+                <summary><span data-en="Live controls">快捷操作</span> <span id="date-count"></span></summary>
+                <div id="date-spots"></div>
+            </details>
+            <div id="date-info"></div>
+        </div>
+        <div class="date-block">
+            <div class="date-row"><strong id="date-ani"></strong><span id="date-clock"></span></div>
+            <div class="date-row">
+                <button id="date-pause" data-en="Pause">暂停</button>
+                <select id="date-speed" aria-label="速度" data-aria="Speed">
+                    <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+                </select>
+                <button id="date-pan" data-en="Pan">平移</button><button id="date-fit" data-en="Fit">归位</button>
+            </div>
+            <div class="date-row date-zoom-row">
+                <button type="button" id="date-less" aria-label="缩小" data-aria="Zoom out">-</button>
+                <input id="date-zoom" type="range" min="50" max="600" step="1" value="100" aria-label="视角缩放" data-aria="Zoom">
+                <button type="button" id="date-more" aria-label="放大" data-aria="Zoom in">+</button>
+                <output id="date-zoom-num" for="date-zoom">100%</output>
+            </div>
+            <label class="date-auto"><input type="checkbox" id="date-cover" checked><span data-en="Soft edge fill">自动柔化补边</span></label>
+            <label class="date-auto"><input type="checkbox" id="date-auto"><span data-en="Open dating files in this mode">打开约会骨架时自动进入互动</span></label>
+            <div id="date-parts" hidden>
+                <input id="date-pick" type="file" accept=".skel,.json" hidden>
+                <button id="date-pair" data-en="Choose companion part…">选择配套分段…</button>
+                <div id="date-paired"></div>
+            </div>
+        </div>
+        <details class="date-block" id="date-editor" hidden>
+            <summary data-en="Adjust Mod points">校正当前 Mod 的触点</summary>
+            <div class="date-row"><label for="date-point" data-en="Point">触点</label><select id="date-point"></select></div>
+            <div class="date-row"><label for="date-bone" data-en="Bone">骨骼</label><input id="date-bone" type="text" autocomplete="off" spellcheck="false"></div>
+            <div class="date-row"><select id="date-bones" aria-label="常用骨骼" data-aria="Suggested bones"></select></div>
+            <div class="date-row"><label for="date-action" data-en="On tap">点按</label><select id="date-action"></select></div>
+            <div class="date-row"><button id="date-store" data-en="Save">保存校正</button><button id="date-undo" data-en="Remove override">撤销此项</button></div>
+            <div id="date-edit-info" data-en="Saved on this PC for this file, stage and tool. Editing restarts the stage.">只保存在本机，按文件、阶段和工具区分。保存或撤销会重开本阶段。</div>
+        </details>
+        <details class="date-block" id="date-check">
+            <summary data-en="Inspect animations and skins">试播动作与检查皮肤</summary>
+            <div class="date-row"><select id="date-skin" aria-label="皮肤" data-aria="Skin"></select></div>
+            <div class="date-row"><select id="date-clips" aria-label="动作" data-aria="Animation"></select></div>
+            <div class="date-row"><button id="date-sample" data-en="Play once">试播一次</button><button id="date-idle" data-en="Back to idle">回到待机</button></div>
+            <div id="date-status"></div>
+            <div id="date-adapted"></div>
+        </details>
+        <details class="date-block" open>
+            <summary data-en="Recent interactions">最近操作</summary>
+            <ol id="date-log"></ol>
+        </details>
+        <p data-en="Wheel to zoom, middle-drag to pan. 0 to reset, H for markers. Esc to return.">滚轮缩放，中键平移。按 0 归位，H 切换标记，Esc 返回预览。</p>
+    </aside>
+
+
+    <div id="scene">
+        <div id="resolution">
+            <div><span data-en="Width">宽度</span> <span id="resolution-width"></span>px</div>
+            <div><span data-en="Height">高度</span> <span id="resolution-height"></span>px</div>
+        </div>
+    </div>
+</main>
+<div id="lite-float"><select id="lite-stage" aria-label="阶段"></select><select id="lite-tool" aria-label="工具"></select>
+    <button id="lite-h" data-en="Hints H">提示 H</button><button id="lite-r" data-en="Reset R">重来 R</button><button id="lite-fit" data-en="Fit">归位</button><button id="lite-sound" data-en="Mute">静音</button><button id="lite-f" data-en="Exit F">退出 F</button></div>
+    <script src="js/util.js"></script>
+<script src="renderer.js"></script>
+<script src="js/listener.js"></script>
+<script src="js/operator.js"></script>
+<script src="js/overlay-presets.js"></script>
+<!-- 独立叠加控制台已停用：叠加功能现内置于主预览的 track 系统（见 operator.js / listener.js）
+<script src="js/overlay-workbench.js"></script> -->
+<script src="dating/catalog.js"></script>
+<script src="dating/rules.js"></script>
+<script src="dating/manifest.js"></script>
+<script src="dating/adaptive.js"></script>
+<script src="dating/author.js"></script>
+<script src="dating/session.js"></script>
+<script src="dating/preview.js"></script>
+<script src="dating/view.js"></script>
+<script src="dating/moves.js"></script>
+<script src="dating/panel.js"></script>
+</body>
+</html>
+
