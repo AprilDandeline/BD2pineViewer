@@ -1,0 +1,1804 @@
+{
+ "db": {
+  "char000201": [
+   "悠丝缇亚",
+   "血骑士",
+   "Justia",
+   "Knight of Blood",
+   "光",
+   "悠絲緹亞 血騎士"
+  ],
+  "char000202": [
+   "悠丝缇亚",
+   "皎洁死神",
+   "Justia",
+   "White Reaper",
+   "光",
+   "悠絲緹亞 皎潔死神"
+  ],
+  "char000203": [
+   "悠丝缇亚",
+   "血之贪食者",
+   "Justia",
+   "Blood Glutton",
+   "光",
+   "悠絲緹亞 血之貪食者"
+  ],
+  "char000204": [
+   "悠丝缇亚",
+   "剑道社",
+   "Justia",
+   "Kendo Club",
+   "光",
+   "悠絲緹亞 劍道社"
+  ],
+  "char000206": [
+   "悠丝缇亚",
+   "泳池派对",
+   "Justia",
+   "Pool Party",
+   "光",
+   "悠絲緹亞 泳池派對"
+  ],
+  "char000296": [
+   "悠丝缇亚",
+   "仲夏之梦",
+   "Justia",
+   "Hot Summer Dream",
+   "光",
+   "悠絲緹亞 "
+  ],
+  "char000301": [
+   "莎赫拉查德",
+   "苍蓝魔女",
+   "Scheherazade",
+   "The Lapis Witch",
+   "水",
+   "莎赫拉查德 蒼藍魔女"
+  ],
+  "char000303": [
+   "莎赫拉查德",
+   "魔法学校教授",
+   "Scheherazade",
+   "The Magic School Professor",
+   "水",
+   "莎赫拉查德 魔法學校教授"
+  ],
+  "char000304": [
+   "莎赫拉查德",
+   "代号S",
+   "Scheherazade",
+   "Code Name S",
+   "水",
+   "莎赫拉查德 代號S"
+  ],
+  "char000306": [
+   "莎赫拉查德",
+   "泳池派对",
+   "Scheherazade",
+   "Pool Party",
+   "水",
+   "莎赫拉查德 泳池派對"
+  ],
+  "char000396": [
+   "莎赫拉查德",
+   "从容的王牌",
+   "Scheherazade",
+   "Deliberate Ace",
+   "水",
+   "莎赫拉查德 "
+  ],
+  "char000501": [
+   "鲁",
+   "白色猫咪",
+   "Rou",
+   "White Cat",
+   "暗",
+   "魯 白色貓咪"
+  ],
+  "char000502": [
+   "鲁",
+   "小红帽",
+   "Rou",
+   "Red Hat",
+   "暗",
+   "魯 小紅帽"
+  ],
+  "char000504": [
+   "鲁",
+   "自然之爪",
+   "Rou",
+   "Nature's Claw",
+   "暗",
+   "魯 自然的腳爪"
+  ],
+  "char000506": [
+   "鲁",
+   "流浪猫",
+   "Rou",
+   "Stray Cat",
+   "暗",
+   "魯 流浪貓"
+  ],
+  "char000701": [
+   "伊柯利普斯",
+   "空间魔女",
+   "Eclipse",
+   "The Dimesion Witch",
+   "暗",
+   "伊柯利普斯 空間魔女"
+  ],
+  "char000706": [
+   "伊柯利普斯",
+   "恶梦兔女郎",
+   "Eclipse",
+   "Nightmare Bunny",
+   "暗",
+   "伊柯利普斯 惡夢兔女郎"
+  ],
+  "char000707": [
+   "伊柯利普斯",
+   "海滨度假",
+   "Eclipse",
+   "Beach Vacation",
+   "暗",
+   "伊柯利普斯 海邊度假"
+  ],
+  "char000708": [
+   "伊柯利普斯",
+   "梦中的新娘",
+   "Eclipse",
+   "Dream Bride",
+   "暗",
+   "伊柯利普斯 夢中的新娘"
+  ],
+  "char000801": [
+   "露比雅",
+   "沙漠之刺",
+   "Rubia",
+   "Thorn of the Desert",
+   "火",
+   "露比雅 沙漠之刺"
+  ],
+  "char000804": [
+   "露比雅",
+   "大海女帝",
+   "Rubia",
+   "The Empress of the Ocean",
+   "火",
+   "露比雅 大海女帝"
+  ],
+  "char000806": [
+   "露比雅",
+   "女仆代号C",
+   "Rubia",
+   "Maid Name C",
+   "火",
+   "露比雅 女僕代號C"
+  ],
+  "char000807": [
+   "露比雅",
+   "女仆比基尼",
+   "Rubia",
+   "Maid Bikini",
+   "火",
+   "露比雅 女僕比基尼"
+  ],
+  "char001001": [
+   "席比雅",
+   "沙漠之花",
+   "Sylvia",
+   "Desert Flower",
+   "水",
+   "席比雅 沙漠之花"
+  ],
+  "char001002": [
+   "席比雅",
+   "剑后",
+   "Sylvia",
+   "The Sword Queen",
+   "水",
+   "席比雅 劍后"
+  ],
+  "char001004": [
+   "席比雅",
+   "海军队长",
+   "Sylvia",
+   "Admiral",
+   "水",
+   "席比雅 海軍上將"
+  ],
+  "char001006": [
+   "席比雅",
+   "比基尼特工",
+   "Sylvia",
+   "Bikini Agent",
+   "水",
+   "席比雅 比基尼特務"
+  ],
+  "char001092": [
+   "席比雅",
+   "红莲",
+   "Sylvia",
+   "Crimson Lotus",
+   "水",
+   "席比雅 "
+  ],
+  "char001101": [
+   "泰瑞丝",
+   "毁灭天使",
+   "Teresse",
+   "Angel of Destruction",
+   "水",
+   "泰瑞絲 破壞的天使"
+  ],
+  "char001106": [
+   "泰瑞丝",
+   "保健部",
+   "Teresse",
+   "Medical Club",
+   "水",
+   "泰瑞絲 保健社"
+  ],
+  "char001107": [
+   "泰瑞丝",
+   "海滨天使",
+   "Teresse",
+   "Beachside Angel",
+   "水",
+   "泰瑞絲 海邊天使"
+  ],
+  "char001197": [
+   "泰瑞丝",
+   "比基尼奶牛",
+   "Teresse",
+   "Milky Bikini",
+   "水",
+   "泰瑞絲 "
+  ],
+  "char001201": [
+   "莉亚特里斯",
+   "罗戴夫之星",
+   "Liatris",
+   "Rodev's Star",
+   "火",
+   "莉亞特里斯 羅戴夫之星"
+  ],
+  "char001206": [
+   "莉亚特里斯",
+   "霓虹跟踪狂",
+   "Liatris",
+   "Neon Stalker",
+   "火",
+   "莉亞特里斯 霓虹跟蹤狂"
+  ],
+  "char001207": [
+   "莉亚特里斯",
+   "女仆代号R",
+   "Liatris",
+   "Maid Name R",
+   "火",
+   "莉亞特里斯 女僕代號R"
+  ],
+  "char001297": [
+   "莉亚特里斯",
+   "甜蜜的诱惑",
+   "Liatris",
+   "Sweet Temptation",
+   "火",
+   "莉亞特里斯 "
+  ],
+  "char002401": [
+   "黛安娜",
+   "未知探究者",
+   "Diana",
+   "Adventurer of the Unknown",
+   "风",
+   "黛安娜 未知的探究者"
+  ],
+  "char002403": [
+   "黛安娜",
+   "魔法匠心",
+   "Diana",
+   "Magical Innovator",
+   "风",
+   "黛安娜 魔法革新者"
+  ],
+  "char002406": [
+   "黛安娜",
+   "反乌托邦",
+   "Diana",
+   "Anti-dystopia",
+   "风",
+   "黛安娜 反烏托邦"
+  ],
+  "char003201": [
+   "罗安",
+   "最后的希望",
+   "Loen",
+   "Last Hope",
+   "火",
+   "羅安 最後希望"
+  ],
+  "char003202": [
+   "罗安",
+   "田径社社员",
+   "Loen",
+   "Track and Field Team",
+   "火",
+   "羅安 田徑社社員"
+  ],
+  "char003203": [
+   "罗安",
+   "名人兔女郎",
+   "Loen",
+   "Celebrity Bunny",
+   "火",
+   "羅安 名人兔女郎"
+  ],
+  "char003301": [
+   "内布利斯",
+   "迷宫的门卫",
+   "Nebris",
+   "Labyrinth Gatekeeper",
+   "风",
+   "內布利斯 迷宮的門衛"
+  ],
+  "char003302": [
+   "内布利斯",
+   "松散的救生员",
+   "Nebris",
+   "Laid-back Lifeguard",
+   "风",
+   "內布利斯 鬆散的救生員"
+  ],
+  "char003303": [
+   "内布利斯",
+   "新进员工",
+   "Nebris",
+   "New Hire",
+   "风",
+   "內布利斯 新進員工"
+  ],
+  "char003392": [
+   "内布利斯",
+   "幸运比基尼",
+   "Nebris",
+   "Lucky Bikini",
+   "风",
+   "內布利斯 "
+  ],
+  "char003401": [
+   "墨菲亚",
+   "海滨度假",
+   "Morpeah",
+   "Beach Vacation",
+   "水",
+   "墨菲亞 海邊度假"
+  ],
+  "char003402": [
+   "墨菲亚",
+   "白日梦兔女郎",
+   "Morpeah",
+   "Daydream Bunny",
+   "水",
+   "墨菲亞 白日夢兔女郎"
+  ],
+  "char003403": [
+   "墨菲亚",
+   "使徒",
+   "Morpeah",
+   "Apostle",
+   "水",
+   "墨菲亞 使者"
+  ],
+  "char003501": [
+   "神圣悠丝缇亚",
+   "找回的命运",
+   "Sacred Justia",
+   "Reclaimed Destiny",
+   "光",
+   "神聖悠絲緹亞 找回的命運"
+  ],
+  "char003502": [
+   "神圣悠丝缇亚",
+   "纯白圣诞",
+   "Sacred Justia",
+   "Pure Santa",
+   "光",
+   "神聖悠絲緹亞 純白聖誕"
+  ],
+  "char003601": [
+   "奥利维耶",
+   "信实之翼",
+   "Olivier",
+   "Faithful Wings",
+   "光",
+   "奧利維爾 忠實之翼"
+  ],
+  "char003602": [
+   "奥利维耶",
+   "使徒",
+   "Olivier",
+   "Apostle",
+   "光",
+   "奧利維爾 使者"
+  ],
+  "char003603": [
+   "奥利维耶",
+   "堕落之翼",
+   "Olivier",
+   "Fallen Wings",
+   "光",
+   "奧利維爾 墮落之翼"
+  ],
+  "char003604": [
+   "奥利维耶",
+   "传奇退役",
+   "Olivier",
+   "Retired Legend",
+   "光",
+   "奧利維爾 引退的傳奇"
+  ],
+  "char003694": [
+   "奥利维耶",
+   "魔法冬日",
+   "Olivier",
+   "Magical Winter",
+   "光",
+   "奧利維爾 "
+  ],
+  "char003701": [
+   "布莱德",
+   "使徒",
+   "Blade",
+   "Apostle",
+   "暗",
+   "布萊德 使者"
+  ],
+  "char003702": [
+   "布莱德",
+   "温泉剑客",
+   "Blade",
+   "Onsen Swordfighter",
+   "暗",
+   "布萊德 溫泉劍客"
+  ],
+  "char003703": [
+   "布莱德",
+   "小公主",
+   "Blade",
+   "Young Lady",
+   "暗",
+   "布萊德 小公主"
+  ],
+  "char003793": [
+   "布莱德",
+   "薄梦阑珊",
+   "Blade",
+   "Tender Dream",
+   "暗",
+   "布萊德 "
+  ],
+  "char003801": [
+   "黎维塔",
+   "暗黑圣女",
+   "Liberta",
+   "Dark Saintess",
+   "火",
+   "黎維塔 暗黑聖女"
+  ],
+  "char003802": [
+   "黎维塔",
+   "温泉管理员",
+   "Liberta",
+   "Onsen Manager",
+   "火",
+   "黎維塔 溫泉管理者"
+  ],
+  "char003803": [
+   "黎维塔",
+   "奇迹玫瑰",
+   "Liberta",
+   "Miracle Rose",
+   "火",
+   "黎維塔 奇蹟玫瑰"
+  ],
+  "char003892": [
+   "黎维塔",
+   "享乐主义者",
+   "Liberta",
+   "Hedonist",
+   "火",
+   "黎維塔 "
+  ],
+  "char003901": [
+   "索尼娅",
+   "潜藏的梦",
+   "Sonya",
+   "Shadowed Dream",
+   "暗",
+   "索妮亞 潛藏的夢"
+  ],
+  "char003902": [
+   "索尼娅",
+   "卖南瓜的少女",
+   "Sonya",
+   "Little Pumpkin Girl",
+   "暗",
+   "索妮亞 賣南瓜的少女"
+  ],
+  "char004001": [
+   "达丽安",
+   "启示之梦",
+   "Darian",
+   "Prophetic Dream",
+   "水",
+   "達麗安 啟示之夢"
+  ],
+  "char004002": [
+   "达丽安",
+   "半糖余韵兔女郎",
+   "Darian",
+   "Bittersweet Bunny",
+   "水",
+   "達麗安 苦甜兔女郎"
+  ],
+  "char004091": [
+   "达丽安",
+   "启蒙信使",
+   "Darian",
+   "Herald of Enlightenment",
+   "水",
+   "達麗安 "
+  ],
+  "char004101": [
+   "提尔",
+   "星光守护者",
+   "Tyr",
+   "Starlight Guardian",
+   "风",
+   "提爾 星光守護者"
+  ],
+  "char004102": [
+   "提尔",
+   "澄心无邪兔女郎",
+   "Tyr",
+   "Innocent Bunny",
+   "风",
+   "提爾 軟萌兔女郎"
+  ],
+  "char004192": [
+   "提尔",
+   "笨拙小狼",
+   "Tyr",
+   "Clumsy Wuff",
+   "风",
+   "提爾 "
+  ],
+  "char004201": [
+   "帕莱特",
+   "惊悚之梦",
+   "Palette",
+   "Shattered Dream",
+   "暗",
+   "帕萊特 恐懼之夢"
+  ],
+  "char004202": [
+   "帕莱特",
+   "奇迹紫罗兰",
+   "Palette",
+   "Miracle Violet",
+   "暗",
+   "帕萊特 奇蹟紫羅蘭"
+  ],
+  "char004292": [
+   "帕莱特",
+   "奇迹赠礼",
+   "Palette",
+   "Miracle Present",
+   "暗",
+   "帕萊特 "
+  ],
+  "char004301": [
+   "内肯达莉亚",
+   "神枪手",
+   "Nekyndalia",
+   "Deadeye",
+   "风",
+   "涅肯達莉亞 致命之眼"
+  ],
+  "char004302": [
+   "内肯达莉亚",
+   "白缕轻缠木乃伊",
+   "Nekyndalia",
+   "Unraveling Mummy",
+   "风",
+   "涅肯達莉亞 殘破木乃伊"
+  ],
+  "char020001": [
+   "艾莉丝",
+   "受祝福的冒险家",
+   "Eris",
+   "Esteemed Adventurer",
+   "火",
+   "艾莉絲 受祝福的冒險家"
+  ],
+  "char020002": [
+   "艾莉丝",
+   "只属于你的猫咪",
+   "Eris",
+   "Your Very Own Cat",
+   "火",
+   "艾莉絲 只屬於你的貓咪"
+  ],
+  "char020101": [
+   "洛琪希",
+   "受尊敬的师傅",
+   "Roxy",
+   "Respected Master",
+   "水",
+   "洛琪希 受尊敬的師傅"
+  ],
+  "char020102": [
+   "洛琪希",
+   "泄露的欲望",
+   "Roxy",
+   "Emerging Desire",
+   "水",
+   "洛琪希 洩露的慾望"
+  ],
+  "char020201": [
+   "咏",
+   "温和的破坏者",
+   "Yomi",
+   "Gentle Destroyer",
+   "风",
+   "詠 溫和的破壞者"
+  ],
+  "char020301": [
+   "夜樱",
+   "信念之拳",
+   "Yozakura",
+   "Fist of Conviction",
+   "风",
+   "夜櫻 信念之拳"
+  ],
+  "char020401": [
+   "雪泉",
+   "雪花之舞",
+   "Yumi",
+   "Dancing Snowflake",
+   "水",
+   "雪泉 雪花之舞"
+  ],
+  "char020501": [
+   "日影",
+   "和蔼的无情",
+   "Hikage",
+   "Kind Ruthlessness",
+   "风",
+   "日影 和藹的無情"
+  ],
+  "char020701": [
+   "女神官",
+   "地母神的祭司",
+   "Priestess",
+   "Earth Mother Believer",
+   "光",
+   "女神官 地母神的祭司"
+  ],
+  "char020801": [
+   "妖精弓手",
+   "星风之女",
+   "High Elf Archer",
+   "Daughter of Starwind",
+   "风",
+   "妖精弓手 星風之女"
+  ],
+  "char020901": [
+   "剑之圣女",
+   "至高神的大主教",
+   "Sword Maiden",
+   "Supreme God Archbishop",
+   "光",
+   "劍之聖女 至高神的大主教"
+  ],
+  "char021001": [
+   "斑鸠",
+   "纯净之焰",
+   "Ikaruga",
+   "Noble Flame",
+   "火",
+   "斑鳩 清廉之焰"
+  ],
+  "char021101": [
+   "羽前京香",
+   "无穷之锁",
+   "Kyouka Uzen",
+   "Eternal Chains",
+   "光",
+   "羽前京香 無窮之鎖"
+  ],
+  "char021201": [
+   "出云天花",
+   "天御鸟命",
+   "Tenka Izumo",
+   "Ame-no-Mitori",
+   "暗",
+   "出雲天花 天御鳥命"
+  ],
+  "char021291": [
+   "出云天花",
+   "特别外出",
+   "Tenka Izumo",
+   "Special Date",
+   "暗",
+   "出雲天花 "
+  ],
+  "char021301": [
+   "山城恋",
+   "无限宇宙之全一",
+   "Ren Yamashiro",
+   "Lord of the Cosmos",
+   "光",
+   "山城戀 無限宇宙之全一"
+  ],
+  "char021391": [
+   "山城恋",
+   "关系逆转",
+   "Ren Yamashiro",
+   "Role Reversal",
+   "光",
+   "山城戀 "
+  ],
+  "char060402": [
+   "西利亚",
+   "大魔女后裔",
+   "Celia",
+   "Descendant of the Great Witch",
+   "暗",
+   "西利亞 大魔女的後裔"
+  ],
+  "char060403": [
+   "西利亚",
+   "化妆舞会兔女郎",
+   "Celia",
+   "Masquerade Bunny",
+   "暗",
+   "西利亞 化裝舞會兔女郎"
+  ],
+  "char060501": [
+   "安娜塔西亚",
+   "和善女仆",
+   "Anastasia",
+   "Gentle Maid",
+   "火",
+   "安娜塔西亞 和藹的女僕"
+  ],
+  "char060502": [
+   "安娜塔西亚",
+   "热火涂鸦",
+   "Anastasia",
+   "Fire Graffiti",
+   "火",
+   "安娜塔西亞 火之塗鴉"
+  ],
+  "char060601": [
+   "莱克莉斯",
+   "杀人娃娃",
+   "Lecliss",
+   "Killer Doll",
+   "风",
+   "萊克莉斯 殺人娃娃"
+  ],
+  "char060602": [
+   "莱克莉斯",
+   "机械人女王",
+   "Lecliss",
+   "Android Queen",
+   "风",
+   "萊克莉斯 安卓女王"
+  ],
+  "char060701": [
+   "拉菲娜",
+   "钢铁引擎",
+   "Rafina",
+   "Steel Engine",
+   "水",
+   "拉菲娜 鋼鐵引擎"
+  ],
+  "char060702": [
+   "拉菲娜",
+   "代号A",
+   "Rafina",
+   "Code Name A",
+   "水",
+   "拉菲娜 代號A"
+  ],
+  "char060706": [
+   "拉菲娜",
+   "游戏社",
+   "Rafina",
+   "Game Club",
+   "水",
+   "拉菲娜 遊戲社"
+  ],
+  "char060801": [
+   "爱丽洁",
+   "可爱小姐",
+   "Elise",
+   "Lovely Lady",
+   "火",
+   "愛麗潔 可愛的小姐"
+  ],
+  "char060802": [
+   "爱丽洁",
+   "代号O",
+   "Elise",
+   "Code Name O",
+   "火",
+   "愛麗潔 代號O"
+  ],
+  "char060804": [
+   "爱丽洁",
+   "稚心佳人",
+   "Elise",
+   "Naive Lady",
+   "火",
+   "愛麗潔 天真的小姐"
+  ],
+  "char061001": [
+   "海伦娜",
+   "顶尖偶像",
+   "Helena",
+   "Top Idol",
+   "光",
+   "海倫娜 頂尖偶像"
+  ],
+  "char061002": [
+   "海伦娜",
+   "B级偶像",
+   "Helena",
+   "B-Rank Idol",
+   "光",
+   "海倫娜 B級偶像"
+  ],
+  "char061003": [
+   "海伦娜",
+   "客栈晴晖",
+   "Helena",
+   "Sunny Inn Hand",
+   "光",
+   "海倫娜 客棧暖陽"
+  ],
+  "char061092": [
+   "海伦娜",
+   "新星",
+   "Helena",
+   "Rising Star",
+   "光",
+   "海倫娜 "
+  ],
+  "char061101": [
+   "艾尼尔",
+   "穿透魔弓",
+   "Eleaneer",
+   "Piercing Magic Bow",
+   "暗",
+   "艾尼爾 貫穿的魔弓"
+  ],
+  "char061102": [
+   "艾尼尔",
+   "B级偶像",
+   "Eleaneer",
+   "B-Rank Idol",
+   "暗",
+   "艾尼爾 B級偶像"
+  ],
+  "char061103": [
+   "艾尼尔",
+   "夜色流影兔女郎",
+   "Eleaneer",
+   "Shadow Bunny",
+   "暗",
+   "艾尼爾 酷魅兔女郎"
+  ],
+  "char061302": [
+   "达非",
+   "明月",
+   "Dalvi",
+   "Bright Moon",
+   "风",
+   "達非 明月"
+  ],
+  "char061305": [
+   "达非",
+   "暑假",
+   "Dalvi",
+   "Summer Vacation",
+   "风",
+   "達非 暑假"
+  ],
+  "char061306": [
+   "达非",
+   "机智恋人",
+   "Dalvi",
+   "Tricky Lover",
+   "风",
+   "達非 詭計戀人"
+  ],
+  "char061392": [
+   "达非",
+   "蝶梦",
+   "Dalvi",
+   "Butterfly Dream",
+   "风",
+   "達非 "
+  ],
+  "char061402": [
+   "杰尼斯",
+   "罗宾汉",
+   "Zenith",
+   "Robin Hood",
+   "风",
+   "傑尼斯 羅賓漢"
+  ],
+  "char061404": [
+   "杰尼斯",
+   "水上守护者",
+   "Zenith",
+   "Poolside Guardian",
+   "风",
+   "傑尼斯 水上守護者"
+  ],
+  "char061492": [
+   "杰尼斯",
+   "神秘面纱兔女郎",
+   "Zenith",
+   "Stranger Bunny",
+   "风",
+   "傑尼斯 "
+  ],
+  "char065102": [
+   "尤里",
+   "白雷",
+   "Yuri",
+   "Whitebolt",
+   "光",
+   "尤里 白雷"
+  ],
+  "char065103": [
+   "尤里",
+   "回归偶像",
+   "Yuri",
+   "Comeback Idol",
+   "光",
+   "尤里 回歸偶像"
+  ],
+  "char065193": [
+   "尤里",
+   "永远的吉祥物",
+   "Yuri",
+   "Forever Mascot",
+   "光",
+   "尤里 "
+  ],
+  "char066401": [
+   "安洁莉卡",
+   "堕落之星",
+   "Angelica",
+   "The Fallen",
+   "光",
+   "安潔莉卡 墮落之星"
+  ],
+  "char066402": [
+   "安洁莉卡",
+   "泳池派对",
+   "Angelica",
+   "Pool Party",
+   "光",
+   "安潔莉卡 泳池派對"
+  ],
+  "char066403": [
+   "安洁莉卡",
+   "霓虹救星",
+   "Angelica",
+   "Neon Savior",
+   "光",
+   "安潔莉卡 霓虹救星"
+  ],
+  "char066801": [
+   "芮彼泰雅",
+   "贪婪之星",
+   "Refithea",
+   "The Gluttonous",
+   "光",
+   "芮彼泰雅 貪婪之星"
+  ],
+  "char066802": [
+   "芮彼泰雅",
+   "纯白祝福",
+   "Refithea",
+   "Pure White Blessing",
+   "光",
+   "芮彼泰雅 純白的祝福"
+  ],
+  "char066803": [
+   "芮彼泰雅",
+   "水上精灵",
+   "Refithea",
+   "Poolside Fairy",
+   "光",
+   "芮彼泰雅 水上精靈"
+  ],
+  "char066902": [
+   "克蕾西亚",
+   "爱丽丝",
+   "Glacia",
+   "Alice",
+   "水",
+   "克蕾西亞 愛麗絲"
+  ],
+  "char066906": [
+   "克蕾西亚",
+   "纪律部",
+   "Glacia",
+   "Disciplinary Committee",
+   "水",
+   "克蕾西亞 糾察隊"
+  ],
+  "char066907": [
+   "克蕾西亚",
+   "天守传人",
+   "Glacia",
+   "Heavenly Guardian Successor",
+   "水",
+   "克蕾西亞 天守繼承者"
+  ],
+  "char067002": [
+   "班塔纳",
+   "白雪公主",
+   "Ventana",
+   "Snow White",
+   "光",
+   "班塔納 白雪公主"
+  ],
+  "char067003": [
+   "班塔纳",
+   "回归偶像",
+   "Ventana",
+   "Comeback Idol",
+   "光",
+   "班塔納 回歸偶像"
+  ],
+  "char067004": [
+   "班塔纳",
+   "温泉修行者",
+   "Ventana",
+   "Onsen Practitioner",
+   "光",
+   "班塔納 溫泉修行者"
+  ],
+  "char067101": [
+   "格兰希特",
+   "虚无之星",
+   "Granhildr",
+   "The Void",
+   "光",
+   "葛蘭西特 虛無之星"
+  ],
+  "char067102": [
+   "格兰希特",
+   "回归偶像",
+   "Granhildr",
+   "Comeback Idol",
+   "光",
+   "葛蘭西特 回歸偶像"
+  ],
+  "char067103": [
+   "格兰希特",
+   "恶作剧幽灵",
+   "Granhildr",
+   "Boo Ghost",
+   "光",
+   "葛蘭西特 惡作劇幽靈"
+  ],
+  "char067104": [
+   "格兰希特",
+   "战地医疗兵",
+   "Granhildr",
+   "Combat Medic",
+   "光",
+   "葛蘭西特 戰地醫護兵"
+  ],
+  "char067201": [
+   "贝那卡",
+   "DJ",
+   "Venaka",
+   "DJ",
+   "风",
+   "貝那卡 DJ"
+  ],
+  "char067202": [
+   "贝那卡",
+   "风之舞姬",
+   "Venaka",
+   "Wind Dancer",
+   "风",
+   "貝那卡 風之舞姬"
+  ],
+  "char067203": [
+   "贝那卡",
+   "折桂之姿",
+   "Venaka",
+   "Cheers to Victory",
+   "风",
+   "貝那卡 勝利應援"
+  ],
+  "char067301": [
+   "莱维亚",
+   "田径社社长",
+   "Levia",
+   "Track and Field Captain",
+   "火",
+   "萊維亞 田徑社社長"
+  ],
+  "char067302": [
+   "莱维亚",
+   "猜忌之夜",
+   "Levia",
+   "Night of Jealousy",
+   "火",
+   "萊維亞 忌妒之夜"
+  ],
+  "char067303": [
+   "莱维亚",
+   "过热",
+   "Levia",
+   "OverHeat",
+   "火",
+   "萊維亞 過熱"
+  ],
+  "char067401": [
+   "米卡艾拉",
+   "海滨正义",
+   "Michaela",
+   "Beachside Justice",
+   "光",
+   "米卡埃拉 海邊正義"
+  ],
+  "char067402": [
+   "米卡艾拉",
+   "签名女王",
+   "Michaela",
+   "Queen of Signatures",
+   "光",
+   "米卡埃拉 簽名女王"
+  ],
+  "char067403": [
+   "米卡艾拉",
+   "神圣者",
+   "Michaela",
+   "Acting Archbishop",
+   "光",
+   "米卡埃拉 神聖者"
+  ],
+  "char067491": [
+   "米卡艾拉",
+   "真意解放",
+   "Michaela",
+   "True Liberation",
+   "光",
+   "米卡埃拉 "
+  ],
+  "char067502": [
+   "卢班希亚",
+   "印鉴掠夺者",
+   "Luvencia",
+   "Deal Snatcher",
+   "暗",
+   "盧班希亞 印鑑掠奪者"
+  ],
+  "char067503": [
+   "卢班希亚",
+   "野犬",
+   "Luvencia",
+   "Wild Dog",
+   "暗",
+   "盧班希亞 野犬"
+  ],
+  "char067504": [
+   "卢班希亚",
+   "海洋先锋",
+   "Luvencia",
+   "Ocean Vanguard",
+   "暗",
+   "盧班希亞 海洋先鋒"
+  ],
+  "char067592": [
+   "卢班希亚",
+   "逾矩圣诞",
+   "Luvencia",
+   "Override Santa",
+   "暗",
+   "盧班希亞 "
+  ],
+  "char067601": [
+   "威廉明娜",
+   "钢铁君主",
+   "Wilhelmina",
+   "Iron Monarch",
+   "水",
+   "威廉明娜 鋼鐵君主"
+  ],
+  "char067603": [
+   "威廉明娜",
+   "水上乐园女王",
+   "Wilhelmina",
+   "Water Park Queen",
+   "水",
+   "威廉明娜 水上樂園女王"
+  ],
+  "char067604": [
+   "威廉明娜",
+   "银雪凝光女王",
+   "Wilhelmina",
+   "Frozen Queen",
+   "水",
+   "威廉明娜 冰雪女王"
+  ],
+  "char067701": [
+   "葛拉娜德",
+   "净化巫女",
+   "Granadair",
+   "Shrine Maiden of Purification",
+   "水",
+   "葛拉娜德 淨化巫女"
+  ],
+  "char067702": [
+   "葛拉娜德",
+   "葛洛堤的女王",
+   "Granadair",
+   "Queen of Gluttis",
+   "水",
+   "葛拉娜德 葛洛堤女王"
+  ],
+  "char067801": [
+   "马莫尼勒",
+   "玄夜",
+   "Mamonir",
+   "Night of Death",
+   "水",
+   "馬莫尼勒 死亡之夜"
+  ],
+  "char067803": [
+   "马莫尼勒",
+   "奇迹海洋",
+   "Mamonir",
+   "Miracle Marine",
+   "水",
+   "馬莫尼勒 奇蹟海洋"
+  ],
+  "char067804": [
+   "马莫尼勒",
+   "奇迹圣诞",
+   "Mamonir",
+   "Miracle Santa",
+   "水",
+   "馬莫尼勒 奇蹟聖誕"
+  ],
+  "char067901": [
+   "阿奇拉",
+   "战场猛兽",
+   "Aquila",
+   "Savage Warrior",
+   "火",
+   "阿奇拉 戰場猛獸"
+  ],
+  "char067902": [
+   "阿奇拉",
+   "被封印的欲望",
+   "Aquila",
+   "Sealed Desires",
+   "火",
+   "阿奇拉 封印的欲望"
+  ],
+  "char068001": [
+   "斐杰",
+   "叛夜",
+   "Valze",
+   "Night of Betrayal",
+   "暗",
+   "斐傑 背叛之夜"
+  ],
+  "char068002": [
+   "斐杰",
+   "圣诞主宰",
+   "Valze",
+   "Dominant Santa",
+   "暗",
+   "斐傑 聖誕主宰"
+  ],
+  "char068092": [
+   "斐杰",
+   "王牌猎人",
+   "Valze",
+   "Ace Hunter",
+   "暗",
+   "斐傑 "
+  ],
+  "char101101": [
+   "赛尔",
+   "恶魔之女",
+   "Seir",
+   "Demon's Daughter",
+   "暗",
+   "賽爾 惡魔之女(补)"
+  ],
+  "char101102": [
+   "赛尔",
+   "B级偶像",
+   "Seir",
+   "B-Rank Idol",
+   "暗",
+   "賽爾 B級偶像(补)"
+  ],
+  "char101103": [
+   "赛尔",
+   "新进员工",
+   "Seir",
+   "New Hire",
+   "暗",
+   "賽爾 新進員工(补)"
+  ],
+  "char060401": [
+   "西利亚",
+   "诅咒之星",
+   "Celia",
+   "The Curse",
+   "暗",
+   "西利亞 詛咒之星"
+  ],
+  "char000101": [
+   "拉德爾",
+   "草藥獵人",
+   "Lathel",
+   "Medicinal Herb Tracker",
+   "火",
+   "Lathel_1"
+  ],
+  "char000102": [
+   "拉德爾",
+   "孤獨的生存者",
+   "Lathel",
+   "Lonely Survivor",
+   "火",
+   "Lathel_2"
+  ],
+  "char000104": [
+   "拉德爾",
+   "暗黑騎士",
+   "Lathel",
+   "Dark Knight",
+   "火",
+   "Lathel_4"
+  ],
+  "char000105": [
+   "拉德爾",
+   "復仇的誓約",
+   "Lathel",
+   "Promise of Vengance",
+   "火",
+   "Lathel_5"
+  ],
+  "char000106": [
+   "拉德爾",
+   "泳池派對",
+   "Lathel",
+   "Pool Party",
+   "火",
+   "Lathel_6"
+  ],
+  "char000103": [
+   "拉德爾",
+   "霍爾蒙克斯",
+   "Lathel",
+   "Homunculus",
+   "火",
+   "Lathel_3"
+  ],
+  "char000401": [
+   "格雷",
+   "迷霧神射手",
+   "Gray",
+   "The Sharpshooter of the Mist",
+   "風",
+   "Gray_1"
+  ],
+  "char000403": [
+   "格雷",
+   "先鋒大將",
+   "Gray",
+   "Vanguard",
+   "風",
+   "Gray_3"
+  ],
+  "char000402": [
+   "格雷",
+   "B級老闆",
+   "Gray",
+   "B-Rank Manager",
+   "風",
+   "Gray_2"
+  ],
+  "char000406": [
+   "格雷",
+   "泳池派對",
+   "Gray",
+   "Pool Party",
+   "風",
+   "Gray_4"
+  ],
+  "char000601": [
+   "奧爾施塔因",
+   "魔獸學家",
+   "Olstein",
+   "The Fiend Scholar",
+   "風",
+   "Olstein_1"
+  ],
+  "char000604": [
+   "奧爾施塔因",
+   "青雲道士",
+   "Olstein",
+   "Sage of Blue Clouds",
+   "風",
+   "Olstein_2"
+  ],
+  "char060301": [
+   "艾瑞克",
+   "毀滅之星",
+   "Alec",
+   "The Destruction",
+   "火",
+   "Alec_1"
+  ],
+  "char060302": [
+   "艾瑞克",
+   "劍之毀滅者",
+   "Alec",
+   "Sword Breaker",
+   "火",
+   "Alec_2"
+  ],
+  "char060901": [
+   "賽爾",
+   "惡魔之女",
+   "Seir",
+   "Demon's Daughter",
+   "暗",
+   "Seir_1"
+  ],
+  "char060902": [
+   "賽爾",
+   "B級偶像",
+   "Seir",
+   "B-Rank Idol",
+   "暗",
+   "Seir_2"
+  ],
+  "char060903": [
+   "賽爾",
+   "新進員工",
+   "Seir",
+   "New Hire",
+   "暗",
+   "Seir_3"
+  ],
+  "char065802": [
+   "納羅達斯",
+   "無名道士",
+   "Nartas",
+   "Anonymous Sage",
+   "暗",
+   "Nartas_1"
+  ],
+  "char020601": [
+   "哥布林殺手",
+   "小鬼殺手",
+   "Goblin Slayer",
+   "Orcbolg",
+   "火",
+   "GoblinSlayer_1"
+  ],
+  "char001501": [
+   "莉西安",
+   "流浪神職人員",
+   "Lisianne",
+   "Wandering Priest",
+   "風",
+   "Lisianne_1"
+  ],
+  "char001601": [
+   "維爾尼",
+   "義賊少女",
+   "Bernie",
+   "Righteous Raider Girl",
+   "風",
+   "Bernie_1"
+  ],
+  "char003001": [
+   "蕾拉",
+   "創造的鐵砧",
+   "Layla",
+   "Anvil of Creation",
+   "光",
+   "Layla_1"
+  ],
+  "char060201": [
+   "盧克雷齊亞",
+   "誘惑的翅膀",
+   "Lucrezia",
+   "Seductive Wings",
+   "暗",
+   "Lucrezia_1"
+  ],
+  "char061901": [
+   "莎美",
+   "溫柔的解放者",
+   "Samay",
+   "Kind Liberator",
+   "暗",
+   "Samay_1"
+  ],
+  "char061902": [
+   "莎美",
+   "和藹的學生",
+   "Samay",
+   "Kind Student",
+   "暗",
+   "Samay_2"
+  ],
+  "char062101": [
+   "克萊",
+   "解放的掠奪者",
+   "Kry",
+   "Liberated Marauder",
+   "暗",
+   "Kry_1"
+  ],
+  "char062102": [
+   "克萊",
+   "粗暴的學生",
+   "Kry",
+   "Violent Student",
+   "暗",
+   "Kry_2"
+  ],
+  "char062701": [
+   "傑登",
+   "美少女信奉者",
+   "Jayden",
+   "Beautiful Girl Devotee",
+   "光",
+   "Jayden_1"
+  ],
+  "char062702": [
+   "傑登",
+   "漫畫研究社",
+   "Jayden",
+   "Manga Research Club",
+   "光",
+   "Jayden_2"
+  ],
+  "char062001": [
+   "安德魯",
+   "忠誠耿直的管家",
+   "Andrew",
+   "Loyal Butler",
+   "火",
+   "Andrew_1"
+  ],
+  "char062002": [
+   "安德魯",
+   "專家",
+   "Andrew",
+   "Specialist",
+   "火",
+   "Andrew_2"
+  ],
+  "char003101": [
+   "厄爾比斯",
+   "救贖之手",
+   "Elpis",
+   "Hand of Salvation",
+   "暗",
+   "Elpis_1"
+  ],
+  "char001401": [
+   "弗雷德",
+   "盧戈守衛隊",
+   "Fred",
+   "Lugo Defense Force",
+   "風",
+   "Fred_1"
+  ],
+  "char001301": [
+   "君特",
+   "盧戈獵人",
+   "Gynt",
+   "Lupo Hunter",
+   "風",
+   "Gynt_1"
+  ],
+  "char000901": [
+   "雷南特",
+   "戰鬥醫師",
+   "Remnunt",
+   "Combat Doctor",
+   "水",
+   "Remnunt_1"
+  ],
+  "char062501": [
+   "瑪麗亞",
+   "大魔法師",
+   "Maria",
+   "Archmage",
+   "暗",
+   "Maria_1"
+  ],
+  "char062601": [
+   "阿里內斯",
+   "活力的祭司",
+   "Arines",
+   "Priest of Vitality",
+   "光",
+   "Arines_1"
+  ],
+  "char062801": [
+   "艾瑪",
+   "難伺候的問題學生",
+   "Emma",
+   "Haggard Delinquent",
+   "光",
+   "Emma_1"
+  ],
+  "char062802": [
+   "艾瑪",
+   "學校女王",
+   "Emma",
+   "School Queen",
+   "光",
+   "Emma_2"
+  ],
+  "char063001": [
+   "英格利得",
+   "卡迪斯的子彈",
+   "Ingrid",
+   "Kardis' Bullet",
+   "水",
+   "Ingrid_1"
+  ],
+  "char063301": [
+   "辛西亞",
+   "酷寒中的熱氣",
+   "Cynthia",
+   "Warmth within the Severe Cold",
+   "水",
+   "Cynthia_1"
+  ],
+  "char063401": [
+   "茱莉",
+   "恢復師",
+   "Julie",
+   "Healer",
+   "風",
+   "Julie_1"
+  ],
+  "char064701": [
+   "卡森",
+   "傭兵騎士",
+   "Carlson",
+   "The Mercenary Knight",
+   "水",
+   "Carlson_1"
+  ],
+  "char064801": [
+   "黎迪雅",
+   "實習槍兵",
+   "Lydia",
+   "Apprentice Spearman",
+   "水",
+   "Lydia_1"
+  ],
+  "char064901": [
+   "莉茲內",
+   "小獵人",
+   "Rigenette",
+   "Little Hunter",
+   "風",
+   "Rigenette_1"
+  ],
+  "char065001": [
+   "比阿特麗絲",
+   "部族的大戰士",
+   "Beatrice",
+   "The Mighty Warrior of the Tribe",
+   "火",
+   "Beatrice_1"
+  ],
+  "char060101": [
+   "威格",
+   "炸彈狂",
+   "Wiggle",
+   "Bomb Fanatic",
+   "火",
+   "Wiggle_1"
+  ],
+  "char060102": [
+   "威格",
+   "帽T下的炸彈",
+   "Wiggle",
+   "Bomb in the Hoodie",
+   "火",
+   "Wiggle_2"
+  ]
+ },
+ "alias": {
+  "char101601": "char060401",
+  "char100301": "char001501",
+  "char100801": "char001601",
+  "char100601": "char060201",
+  "char101401": "char061901",
+  "char101402": "char061902",
+  "char101501": "char062101",
+  "char101502": "char062102",
+  "char101201": "char062701",
+  "char101202": "char062702",
+  "char100201": "char001401",
+  "char100101": "char001301",
+  "char100401": "char000901",
+  "char103601": "char062501",
+  "char103701": "char062601",
+  "char101301": "char062801",
+  "char101302": "char062802",
+  "char103201": "char064701",
+  "char103301": "char064801",
+  "char103401": "char064901",
+  "char103501": "char065001",
+  "char100501": "char060101",
+  "char100502": "char060102"
+ },
+ "dates": {
+  "illust_dating7": "char000296",
+  "illust_dating18": "char000396",
+  "illust_dating11": "char000706",
+  "illust_dating8": "char001006",
+  "illust_dating4": "char001106",
+  "illust_dating9": "char001197",
+  "illust_dating3": "char003203",
+  "illust_dating1": "char003303",
+  "illust_dating2": "char003402",
+  "illust_dating16": "char003604",
+  "illust_dating14": "char003892",
+  "illust_dating13": "char004102",
+  "illust_dating17": "char004202",
+  "illust_dating5": "char060802",
+  "illust_dating24": "char061103",
+  "illust_dating20": "char061302",
+  "illust_dating12": "char061492",
+  "illust_dating21": "char065193",
+  "illust_dating10": "char066403",
+  "illust_dating15": "char067004",
+  "illust_dating19": "char067104",
+  "illust_dating23": "char067592",
+  "illust_dating6": "char067603",
+  "illust_dating22": "char067902"
+ },
+ "headAlias": {
+  "char060901": "char101101",
+  "char060902": "char101102",
+  "char060903": "char101103"
+ }
+}
